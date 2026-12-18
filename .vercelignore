@@ -1,0 +1,9 @@
+# CLI deploys upload the working tree. Never ship local secrets or state.
+.env
+.env.*
+!.env.example
+.neon
+.vercel
+.vscode
+node_modules
+.next

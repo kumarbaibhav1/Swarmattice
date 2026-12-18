@@ -2,6 +2,14 @@ import { loadEnvConfig } from "@next/env";
 
 loadEnvConfig(process.cwd());
 
+// Migrations hold a session-level advisory lock across several statements. A
+// transaction-mode pooler (e.g. Neon's -pooler endpoint) may run the lock and
+// unlock on different server connections, leaking the lock and hanging the next
+// release. Use the direct connection when one is configured.
+if (process.env.DATABASE_URL_UNPOOLED) {
+  process.env.DATABASE_URL = process.env.DATABASE_URL_UNPOOLED;
+}
+
 async function migrate() {
   const { database } = await import("../src/lib/database");
   const migrationLock = await database.connect();
