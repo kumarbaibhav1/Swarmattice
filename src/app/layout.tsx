@@ -5,24 +5,24 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.APP_URL ?? process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
   ),
-  title: "Murmur — Agent Swarm Orchestrator",
+  title: "Swarmattice — Agent Swarm Orchestrator",
   description:
     "Watch a swarm of AI agents self-organize to solve what one agent can't: plan, delegate, validate, and synthesize — live.",
   icons: {
-    icon: "/brand/murmur-mark.svg",
-    shortcut: "/brand/murmur-mark.svg",
-    apple: "/brand/murmur-mark.svg",
+    icon: "/brand/swarmattice-mark.svg",
+    shortcut: "/brand/swarmattice-mark.svg",
+    apple: "/brand/swarmattice-mark.svg",
   },
   openGraph: {
-    title: "Murmur — Live agent swarm orchestration",
+    title: "Swarmattice — Live agent swarm orchestration",
     description: "Turn one complex goal into a live, durable, validated agent swarm.",
-    images: [{ url: "/brand/murmur-social-preview.png", width: 1280, height: 640 }],
+    images: [{ url: "/brand/swarmattice-social-preview.png", width: 1280, height: 640 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Murmur — Live agent swarm orchestration",
+    title: "Swarmattice — Live agent swarm orchestration",
     description: "Turn one complex goal into a live, durable, validated agent swarm.",
-    images: ["/brand/murmur-social-preview.png"],
+    images: ["/brand/swarmattice-social-preview.png"],
   },
 };
 

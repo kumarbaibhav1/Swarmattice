@@ -27,7 +27,7 @@ export function AmbientRelayVideo() {
   }, []);
 
   return (
-    <div className="murmur-relay-media" aria-hidden="true">
+    <div className="swarmattice-relay-media" aria-hidden="true">
       <video
         ref={videoRef}
         autoPlay
@@ -35,11 +35,11 @@ export function AmbientRelayVideo() {
         loop
         muted
         playsInline
-        poster="/media/murmur-relay-poster.jpg"
+        poster="/media/swarmattice-relay-poster.jpg"
         preload="metadata"
         tabIndex={-1}
       >
-        <source src="/media/murmur-relay-loop.mp4" type="video/mp4" />
+        <source src="/media/swarmattice-relay-loop.mp4" type="video/mp4" />
       </video>
     </div>
   );

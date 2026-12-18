@@ -63,9 +63,9 @@ export function Workspace({ userName }: WorkspaceProps) {
     return (
       <>
         <GoalBar />
-        <section className="murmur-stage murmur-workspace-enter" aria-label="Swarm workspace">
+        <section className="swarmattice-stage swarmattice-workspace-enter" aria-label="Swarm workspace">
           <RecentRuns />
-          <div className="murmur-graph">
+          <div className="swarmattice-graph">
             <SwarmGraph />
           </div>
           <SidePanel />
@@ -75,18 +75,18 @@ export function Workspace({ userName }: WorkspaceProps) {
   }
 
   return (
-    <section className="murmur-onboarding" aria-labelledby="murmur-welcome-title">
-      <div className="murmur-onboarding-media" aria-hidden="true">
+    <section className="swarmattice-onboarding" aria-labelledby="swarmattice-welcome-title">
+      <div className="swarmattice-onboarding-media" aria-hidden="true">
         <AmbientRelayVideo />
       </div>
-      <div className="murmur-onboarding-scrim" aria-hidden="true" />
-      <div className="murmur-onboarding-content">
-        <div className="murmur-welcome-copy">
-          <span className="murmur-welcome-signal">
+      <div className="swarmattice-onboarding-scrim" aria-hidden="true" />
+      <div className="swarmattice-onboarding-content">
+        <div className="swarmattice-welcome-copy">
+          <span className="swarmattice-welcome-signal">
             <SparklesIcon size={15} />
             {homeMode === "swarm" ? "Swarm ready" : "Direct channel ready"}
           </span>
-          <h1 id="murmur-welcome-title">{greeting}</h1>
+          <h1 id="swarmattice-welcome-title">{greeting}</h1>
           <p>
             {homeMode === "swarm"
               ? "Turn one ambitious outcome into parallel, inspected, and verified work."
@@ -94,7 +94,7 @@ export function Workspace({ userName }: WorkspaceProps) {
           </p>
         </div>
 
-        <div className="murmur-home-mode" role="tablist" aria-label="Choose how Murmur should work">
+        <div className="swarmattice-home-mode" role="tablist" aria-label="Choose how Swarmattice should work">
           <button
             type="button"
             role="tab"
@@ -120,7 +120,7 @@ export function Workspace({ userName }: WorkspaceProps) {
         {homeMode === "swarm" ? <GoalBar mode="onboarding" /> : <QuickChat />}
 
         {homeMode === "swarm" && recent.length ? (
-          <div className="murmur-onboarding-recents" aria-label="Continue a recent run">
+          <div className="swarmattice-onboarding-recents" aria-label="Continue a recent run">
             <span>Continue a recent run</span>
             <div>
               {recent.map((run) => {

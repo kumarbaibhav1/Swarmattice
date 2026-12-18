@@ -11,8 +11,8 @@ export interface SavedRun {
   stats: { tokensIn: number; tokensOut: number; ms: number } | null;
 }
 
-const KEY = "murmur.runs.v1";
-const SEED_FLAG = "murmur.seeded.v1";
+const KEY = "swarmattice.runs.v1";
+const SEED_FLAG = "swarmattice.seeded.v1";
 const MAX = 25;
 
 function read(): SavedRun[] {

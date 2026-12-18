@@ -1,4 +1,5 @@
-# Render Blueprint for the Go telemetry service (services/telemetry).
+# Render Blueprint for the Go telemetry service (services/telemetry) and the
+# Temporal Worker (Dockerfile.temporal).
 #
 # The Next.js app deploys to Vercel, where a serverless function cannot hold a
 # socket open for the length of a run. The browser's live WebSocket therefore has
@@ -8,12 +9,14 @@
 # Apply with: Render Dashboard > New > Blueprint, pointed at this repository.
 services:
   - type: web
-    name: murmur-telemetry
+    name: swarmattice-telemetry
     runtime: docker
     rootDir: services/telemetry
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter
+    # Free instances sleep after 15 idle minutes. While asleep the browser falls
+    # back to the SSE stream, so runs still work; the socket returns on wake.
+    plan: free
     region: oregon
     # /healthz reports the Kafka consumer, not just the process. A deploy that
     # cannot reach the broker fails here instead of serving an empty socket.
@@ -39,9 +42,9 @@ services:
       - key: KAFKA_BROKERS
         sync: false
       - key: KAFKA_SWARM_EVENTS_TOPIC
-        value: murmur.swarm.events
+        value: swarmattice.swarm.events
       - key: KAFKA_TELEMETRY_GROUP_ID
-        value: murmur-telemetry-v1
+        value: swarmattice-telemetry-v1
       - key: KAFKA_SSL
         value: "1"
       - key: KAFKA_SASL_MECHANISM
@@ -53,3 +56,54 @@ services:
       # Only needed when the broker presents a private/project CA.
       - key: KAFKA_CA_CERT
         sync: false
+
+# Temporal Worker: disabled because Render has no free plan for background
+# workers (starter is paid). The free deployment runs with
+# SWARMATTICE_EXECUTION_MODE=direct on Vercel, which needs no worker. To enable
+# durable execution later, uncomment this block (and set the web app to
+# `temporal`).
+# # Temporal Worker (Dockerfile.temporal). Vercel only *starts* workflows; this
+# # always-on process polls the task queue and runs the swarm Activity, so it
+# # needs the same model, Redis and Kafka credentials as the web tier. Only
+# # required when the web app sets SWARMATTICE_EXECUTION_MODE=temporal.
+# - type: worker
+#   name: swarmattice-temporal-worker
+#   runtime: docker
+#   dockerfilePath: ./Dockerfile.temporal
+#   dockerContext: .
+#   plan: starter
+#   region: oregon
+#   autoDeployTrigger: commit
+#   envVars:
+#     # Temporal Cloud: regional endpoint such as us-east-1.aws.api.temporal.io:7233,
+#     # namespace <name>.<account-id>, and an API key (which also enables TLS).
+#     - key: TEMPORAL_ADDRESS
+#       sync: false
+#     - key: TEMPORAL_NAMESPACE
+#       sync: false
+#     - key: TEMPORAL_API_KEY
+#       sync: false
+#     - key: TEMPORAL_TASK_QUEUE
+#       value: swarmattice-swarm
+#     - key: OPENROUTER_API_KEY
+#       sync: false
+#     - key: FIRECRAWL_API_KEY
+#       sync: false
+#     - key: REDIS_URL
+#       sync: false
+#     - key: KAFKA_BROKERS
+#       sync: false
+#     - key: KAFKA_SWARM_EVENTS_TOPIC
+#       value: swarmattice.swarm.events
+#     - key: KAFKA_CLIENT_ID
+#       value: swarmattice-temporal-worker
+#     - key: KAFKA_SSL
+#       value: "1"
+#     - key: KAFKA_SASL_MECHANISM
+#       value: scram-sha-256
+#     - key: KAFKA_USERNAME
+#       sync: false
+#     - key: KAFKA_PASSWORD
+#       sync: false
+#     - key: KAFKA_CA_CERT
+#       sync: false

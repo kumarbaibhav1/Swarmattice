@@ -35,7 +35,7 @@ describe("Cloudinary swarm image storage", () => {
     vi.stubEnv("CLOUDINARY_API_SECRET", "secret");
     upload.mockResolvedValue({
       asset_id: "asset",
-      public_id: "murmur/run-context/hash/run/id",
+      public_id: "swarmattice/run-context/hash/run/id",
       version: 1,
       format: "png",
       bytes: 128,
@@ -51,7 +51,7 @@ describe("Cloudinary swarm image storage", () => {
       expect.objectContaining({
         resource_type: "image",
         type: "authenticated",
-        folder: expect.stringMatching(/^murmur\/run-context\/[a-f0-9]{16}\/run$/),
+        folder: expect.stringMatching(/^swarmattice\/run-context\/[a-f0-9]{16}\/run$/),
         overwrite: false,
       }),
     );

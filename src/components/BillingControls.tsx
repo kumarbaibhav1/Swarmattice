@@ -24,19 +24,19 @@ export function BillingControls({ plan }: { plan: BillingPlan }) {
   }
 
   return (
-    <div className="murmur-billing">
+    <div className="swarmattice-billing">
       <button
-        className={`murmur-billing-button is-${plan}`}
+        className={`swarmattice-billing-button is-${plan}`}
         onClick={openBilling}
         disabled={loading}
-        aria-label={plan === "pro" ? "Manage Pro billing" : "Upgrade to Murmur Pro"}
+        aria-label={plan === "pro" ? "Manage Pro billing" : "Upgrade to Swarmattice Pro"}
       >
         <CreditCardIcon size={16} />
-        <span className="murmur-plan">{plan === "pro" ? "Pro" : "Free"}</span>
-        <span className="murmur-plan-copy">{plan === "pro" ? "100 runs/hr" : "3 runs/hr · 1 Max"}</span>
+        <span className="swarmattice-plan">{plan === "pro" ? "Pro" : "Free"}</span>
+        <span className="swarmattice-plan-copy">{plan === "pro" ? "100 runs/hr" : "3 runs/hr · 1 Max"}</span>
         <strong>{loading ? "Opening…" : plan === "pro" ? "Manage" : "Upgrade"}</strong>
       </button>
-      {error ? <span className="murmur-billing-error" role="status">{error}</span> : null}
+      {error ? <span className="swarmattice-billing-error" role="status">{error}</span> : null}
     </div>
   );
 }

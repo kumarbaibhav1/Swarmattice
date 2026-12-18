@@ -201,8 +201,8 @@ export async function POST(req: Request) {
       "content-type": "text/event-stream; charset=utf-8",
       "cache-control": "no-cache, no-transform",
       connection: "keep-alive",
-      "x-murmur-run-id": runId,
-      "x-murmur-execution-mode": running.mode,
+      "x-swarmattice-run-id": runId,
+      "x-swarmattice-execution-mode": running.mode,
     },
   });
 }

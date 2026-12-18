@@ -8,18 +8,18 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
   const router = useRouter();
 
   return (
-    <details className="murmur-user">
+    <details className="swarmattice-user">
       <summary aria-label="Open account menu">
-        <span className="murmur-avatar">{name.trim().charAt(0).toUpperCase() || <UserIcon size={16} />}</span>
-        <span className="murmur-user-summary">
+        <span className="swarmattice-avatar">{name.trim().charAt(0).toUpperCase() || <UserIcon size={16} />}</span>
+        <span className="swarmattice-user-summary">
           <strong>{name}</strong>
           <small>Account</small>
         </span>
         <ChevronDownIcon size={14} />
       </summary>
-      <div className="murmur-popover murmur-user-popover">
-        <div className="murmur-user-identity">
-          <span className="murmur-avatar is-large">{name.trim().charAt(0).toUpperCase() || <UserIcon size={18} />}</span>
+      <div className="swarmattice-popover swarmattice-user-popover">
+        <div className="swarmattice-user-identity">
+          <span className="swarmattice-avatar is-large">{name.trim().charAt(0).toUpperCase() || <UserIcon size={18} />}</span>
           <div><strong>{name}</strong><span>{email}</span></div>
         </div>
         <button

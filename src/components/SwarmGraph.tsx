@@ -190,20 +190,20 @@ export function SwarmGraph() {
 
   const renderGraph = (expanded: boolean) => (
     <>
-      <div className="murmur-graph-head">
-        <div className="murmur-graph-heading">
+      <div className="swarmattice-graph-head">
+        <div className="swarmattice-graph-heading">
           <LayersIcon size={16} />
           <span>
-            <strong id={expanded ? "murmur-expanded-graph-title" : undefined}>
+            <strong id={expanded ? "swarmattice-expanded-graph-title" : undefined}>
               Execution graph
             </strong>
             <small>{goal || "Dependencies and agent handoffs appear here"}</small>
           </span>
         </div>
-        <div className="murmur-graph-actions">
+        <div className="swarmattice-graph-actions">
           {runStatus === "running" ? (
             <span
-              className={`murmur-transport is-${transport ?? "pending"}`}
+              className={`swarmattice-transport is-${transport ?? "pending"}`}
               title={
                 transport === "websocket"
                   ? "Live events arrive over the telemetry WebSocket, reconciled against the durable Redis log."
@@ -215,7 +215,7 @@ export function SwarmGraph() {
               {transport === "websocket" ? "WebSocket" : transport === "sse" ? "SSE" : "Connecting"}
             </span>
           ) : null}
-          <span className={`murmur-run-state is-${runStatus}`}>
+          <span className={`swarmattice-run-state is-${runStatus}`}>
             <RadioIcon size={13} />
             {runStatus === "running"
               ? "Live"
@@ -229,7 +229,7 @@ export function SwarmGraph() {
             <button
               ref={closeButtonRef}
               aria-label="Close expanded execution graph"
-              className="murmur-graph-view-button"
+              className="swarmattice-graph-view-button"
               type="button"
               onClick={() => setIsExpanded(false)}
             >
@@ -241,7 +241,7 @@ export function SwarmGraph() {
             <button
               ref={expandButtonRef}
               aria-haspopup="dialog"
-              className="murmur-graph-view-button"
+              className="swarmattice-graph-view-button"
               type="button"
               onClick={() => setIsExpanded(true)}
             >
@@ -253,7 +253,7 @@ export function SwarmGraph() {
       </div>
       <div
         aria-label="Agent execution dependency graph"
-        className={`murmur-graph-canvas${runStatus === "running" ? " is-live" : ""}`}
+        className={`swarmattice-graph-canvas${runStatus === "running" ? " is-live" : ""}`}
         role="region"
       >
         <ReactFlow
@@ -272,7 +272,7 @@ export function SwarmGraph() {
           <Controls showInteractive={false} />
         </ReactFlow>
         {rfNodes.length === 0 ? (
-          <div className="murmur-graph-empty">
+          <div className="swarmattice-graph-empty">
             <span><SparklesIcon size={22} /></span>
             <h3>The graph is ready</h3>
             <p>Deploy a goal or open a recent run to inspect the swarm.</p>
@@ -288,13 +288,13 @@ export function SwarmGraph() {
       {isExpanded
         ? createPortal(
             <div
-              aria-labelledby="murmur-expanded-graph-title"
+              aria-labelledby="swarmattice-expanded-graph-title"
               aria-modal="true"
-              className="murmur-graph-overlay"
+              className="swarmattice-graph-overlay"
               role="dialog"
               onKeyDown={handleDialogKeyDown}
             >
-              <div className="murmur-graph is-expanded">{renderGraph(true)}</div>
+              <div className="swarmattice-graph is-expanded">{renderGraph(true)}</div>
             </div>,
             document.body,
           )

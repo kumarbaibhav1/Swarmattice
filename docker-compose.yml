@@ -1,4 +1,4 @@
-name: murmur
+name: swarmattice
 
 # This single-node stack is production-like infrastructure for local development
 # and CI. Deploy the app against replicated managed Kafka/Redis in production.
@@ -6,15 +6,15 @@ services:
   postgres:
     image: postgres:18.2-alpine
     environment:
-      POSTGRES_DB: murmur
-      POSTGRES_USER: murmur
-      POSTGRES_PASSWORD: murmur
+      POSTGRES_DB: swarmattice
+      POSTGRES_USER: swarmattice
+      POSTGRES_PASSWORD: swarmattice
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U murmur -d murmur"]
+      test: ["CMD-SHELL", "pg_isready -U swarmattice -d swarmattice"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -99,7 +99,7 @@ services:
       - --create
       - --if-not-exists
       - --topic
-      - murmur.swarm.events
+      - swarmattice.swarm.events
       - --partitions
       - "6"
       - --replication-factor
@@ -153,8 +153,8 @@ services:
         condition: service_completed_successfully
     environment:
       KAFKA_BROKERS: kafka:19092
-      KAFKA_SWARM_EVENTS_TOPIC: murmur.swarm.events
-      KAFKA_TELEMETRY_GROUP_ID: murmur-telemetry-v1
+      KAFKA_SWARM_EVENTS_TOPIC: swarmattice.swarm.events
+      KAFKA_TELEMETRY_GROUP_ID: swarmattice-telemetry-v1
       TELEMETRY_PORT: 9091
       TELEMETRY_GRPC_PORT: 9090
       TELEMETRY_WS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
@@ -187,11 +187,11 @@ services:
         condition: service_healthy
     environment:
       KAFKA_BROKERS: kafka:19092
-      KAFKA_SWARM_EVENTS_TOPIC: murmur.swarm.events
+      KAFKA_SWARM_EVENTS_TOPIC: swarmattice.swarm.events
       REDIS_URL: redis://redis:6379
       TEMPORAL_ADDRESS: temporal:7233
       TEMPORAL_NAMESPACE: default
-      TEMPORAL_TASK_QUEUE: murmur-swarm
+      TEMPORAL_TASK_QUEUE: swarmattice-swarm
     restart: unless-stopped
 
 volumes:

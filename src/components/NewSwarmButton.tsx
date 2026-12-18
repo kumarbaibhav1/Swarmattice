@@ -12,7 +12,7 @@ export function NewSwarmButton() {
 
   return (
     <button
-      className="murmur-icon-link murmur-new-swarm"
+      className="swarmattice-icon-link swarmattice-new-swarm"
       type="button"
       disabled={running}
       title={running ? "Wait for the active swarm to finish" : "Return to the Home composer"}

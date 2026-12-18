@@ -113,29 +113,29 @@ export function QuickChat() {
   }
 
   return (
-    <section className={`murmur-quick-chat${messages.length ? " has-messages" : ""}`} aria-label="Quick chat">
+    <section className={`swarmattice-quick-chat${messages.length ? " has-messages" : ""}`} aria-label="Quick chat">
       {messages.length ? (
-        <div ref={scrollRef} className="murmur-chat-thread" aria-live="polite">
+        <div ref={scrollRef} className="swarmattice-chat-thread" aria-live="polite">
           {messages.map((message) => (
-            <article key={message.id} className={`murmur-chat-message is-${message.role}`}>
-              <span>{message.role === "user" ? "You" : "Murmur"}</span>
+            <article key={message.id} className={`swarmattice-chat-message is-${message.role}`}>
+              <span>{message.role === "user" ? "You" : "Swarmattice"}</span>
               {message.role === "assistant" ? (
                 message.content ? <Markdown>{message.content}</Markdown> : (
-                  <p className="murmur-chat-thinking"><SparklesIcon size={15} /> Thinking…</p>
+                  <p className="swarmattice-chat-thinking"><SparklesIcon size={15} /> Thinking…</p>
                 )
               ) : <p>{message.content}</p>}
             </article>
           ))}
         </div>
       ) : (
-        <div className="murmur-chat-empty">
+        <div className="swarmattice-chat-empty">
           <ChatIcon size={20} />
-          <strong>Ask Murmur directly</strong>
+          <strong>Ask Swarmattice directly</strong>
           <p>Use Chat for one fast answer. Use Agent swarm when the work should split across specialists.</p>
         </div>
       )}
 
-      <form className="murmur-chat-form" onSubmit={submit}>
+      <form className="swarmattice-chat-form" onSubmit={submit}>
         <textarea
           aria-label="Chat message"
           value={draft}
@@ -158,18 +158,18 @@ export function QuickChat() {
       </form>
 
       {!messages.length ? (
-        <div className="murmur-chat-examples">
+        <div className="swarmattice-chat-examples">
           {CHAT_EXAMPLES.map((example) => (
             <button key={example} type="button" onClick={() => setDraft(example)}>{example}</button>
           ))}
         </div>
       ) : null}
 
-      <div className="murmur-chat-meta">
+      <div className="swarmattice-chat-meta">
         <span>Each message uses 1 hourly run</span>
         {stats ? <span>{stats.tokens.toLocaleString()} tokens≈ · {(stats.ms / 1000).toFixed(1)}s</span> : null}
       </div>
-      {error ? <p className="murmur-chat-error" role="alert">{error}</p> : null}
+      {error ? <p className="swarmattice-chat-error" role="alert">{error}</p> : null}
     </section>
   );
 }

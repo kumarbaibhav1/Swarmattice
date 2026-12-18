@@ -1,4 +1,4 @@
-.murmur-token-meter {
+.swarmattice-token-meter {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
@@ -11,24 +11,24 @@
   font-family: var(--font-mono);
 }
 
-.murmur-token-meter > span {
+.swarmattice-token-meter > span {
   color: var(--text);
   font-size: 10px;
   font-weight: 700;
 }
 
-.murmur-token-meter > small { color: var(--subtle); font-size: 8px; }
-.murmur-token-meter.is-live { border-color: rgb(103 232 249 / 28%); color: var(--cyan); }
-.murmur-token-meter.is-live svg { animation: murmur-live-pulse 1.4s ease-in-out infinite; }
+.swarmattice-token-meter > small { color: var(--subtle); font-size: 8px; }
+.swarmattice-token-meter.is-live { border-color: rgb(103 232 249 / 28%); color: var(--cyan); }
+.swarmattice-token-meter.is-live svg { animation: swarmattice-live-pulse 1.4s ease-in-out infinite; }
 
 @media (max-width: 720px) {
-  .murmur-token-meter > small { display: none; }
+  .swarmattice-token-meter > small { display: none; }
 }
 
 @media (max-width: 560px) {
-  .murmur-token-meter { display: none; }
+  .swarmattice-token-meter { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .murmur-token-meter.is-live svg { animation: none; }
+  .swarmattice-token-meter.is-live svg { animation: none; }
 }

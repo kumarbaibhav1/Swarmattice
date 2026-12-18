@@ -35,23 +35,23 @@ export function RecentRuns() {
   }, [runStatus, refresh]);
 
   return (
-    <aside className="murmur-runs">
-      <div className="murmur-runs-head">
+    <aside className="swarmattice-runs">
+      <div className="swarmattice-runs-head">
         <span><ClockIcon size={15} />Recent runs</span>
-        <span className="murmur-runs-count">{runs.length}</span>
+        <span className="swarmattice-runs-count">{runs.length}</span>
       </div>
-      <ul className="murmur-runs-list">
-        {runs.length === 0 && <li className="murmur-runs-empty">No runs yet. Deploy a swarm →</li>}
+      <ul className="swarmattice-runs-list">
+        {runs.length === 0 && <li className="swarmattice-runs-empty">No runs yet. Deploy a swarm →</li>}
         {runs.map((r) => {
           const active = runStatus === "done" && r.id === runId;
           const workers = r.agents.filter(
             (a) => a.agentType !== "planner" && a.agentType !== "validator",
           ).length;
           return (
-            <li key={r.id} className={`murmur-run-item${active ? " is-active" : ""}`}>
-              <button className="murmur-run-main" onClick={() => loadRun(r)} title={r.goal}>
-                <span className="murmur-run-goal">{r.goal}</span>
-                <span className="murmur-run-meta">
+            <li key={r.id} className={`swarmattice-run-item${active ? " is-active" : ""}`}>
+              <button className="swarmattice-run-main" onClick={() => loadRun(r)} title={r.goal}>
+                <span className="swarmattice-run-goal">{r.goal}</span>
+                <span className="swarmattice-run-meta">
                   <ClockIcon size={12} />{ago(r.at)}
                   <LayersIcon size={12} />{workers} agents
                   {r.stats ? <span>{(r.stats.ms / 1000).toFixed(0)}s</span> : null}
@@ -59,7 +59,7 @@ export function RecentRuns() {
               </button>
               <button
                 aria-label={`Delete run: ${r.goal}`}
-                className="murmur-run-del"
+                className="swarmattice-run-del"
                 title="Delete run"
                 onClick={() => {
                   deleteRun(r.id);

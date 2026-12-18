@@ -1,6 +1,6 @@
 {
-  "name": "murmur",
-  "version": "0.1.0",
+  "name": "swarmattice",
+  "version": "0.2.0",
   "description": "Turn one complex goal into a live, durable, validated agent swarm: plan, delegate, execute, validate, synthesize.",
   "private": true,
   "packageManager": "pnpm@11.1.2",
@@ -22,12 +22,14 @@
     "infra:reset": "docker-compose down -v",
     "infra:logs": "docker-compose logs -f kafka redis postgres temporal telemetry",
     "infra:ps": "docker-compose ps",
-    "infra:topic": "docker-compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic murmur.swarm.events",
+    "infra:topic": "docker-compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic swarmattice.swarm.events",
     "infra:full": "docker-compose --profile app up -d --build --wait"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.81",
     "@modelcontextprotocol/sdk": "1.29.0",
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
     "@next/env": "16.2.7",
     "@openrouter/ai-sdk-provider": "^2.9.0",
     "@temporalio/activity": "^1.20.3",
@@ -67,6 +69,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kumarbaibhav1/Murmur.git"
+    "url": "git+https://github.com/kumarbaibhav1/Swarmattice.git"
   }
 }

@@ -238,7 +238,7 @@ async function readPublicGitHubRepository(
   const signal = AbortSignal.any([externalSignal, AbortSignal.timeout(7_000)]);
   const headers = {
     accept: "application/vnd.github+json",
-    "user-agent": "murmur-swarm/1.0",
+    "user-agent": "swarmattice-swarm/1.0",
     "x-github-api-version": "2022-11-28",
   };
 
@@ -279,7 +279,7 @@ async function readPublicGitHubRepository(
     if (externalSignal.aborted) throw error;
     console.error("Unable to read public GitHub repository attachment", error);
     throw new SwarmAttachmentError(
-      "Murmur could not read that public GitHub repository. Check the URL and try again.",
+      "Swarmattice could not read that public GitHub repository. Check the URL and try again.",
     );
   }
 }

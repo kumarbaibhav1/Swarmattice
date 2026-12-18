@@ -1,4 +1,4 @@
-// Core domain + event types for the Murmur agent swarm.
+// Core domain + event types for the Swarmattice agent swarm.
 
 export type AgentType =
   | "planner"

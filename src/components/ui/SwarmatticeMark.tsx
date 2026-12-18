@@ -1,8 +1,8 @@
-export function MurmurMark({ size = 42, className = "" }: { size?: number; className?: string }) {
+export function SwarmatticeMark({ size = 42, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
       aria-hidden="true"
-      className={`murmur-mark ${className}`.trim()}
+      className={`swarmattice-mark ${className}`.trim()}
       height={size}
       viewBox="0 0 64 64"
       width={size}

@@ -33,14 +33,14 @@ export function SystemStatus() {
   };
 
   return (
-    <details className="murmur-system">
+    <details className="swarmattice-system">
       <summary title={ready ? "All required services are ready" : "Check infrastructure status"}>
-        <span className={`murmur-system-dot${ready ? " is-ready" : ""}`} />
+        <span className={`swarmattice-system-dot${ready ? " is-ready" : ""}`} />
         <span>{health ? (ready ? "Systems ready" : "Limited mode") : "Checking systems"}</span>
         <ChevronDownIcon size={14} />
       </summary>
-      <div className="murmur-popover murmur-system-popover">
-        <div className="murmur-popover-head">
+      <div className="swarmattice-popover swarmattice-system-popover">
+        <div className="swarmattice-popover-head">
           <span><RadioIcon size={15} />Infrastructure</span>
           <strong>{mode === "temporal" ? "Durable" : "Direct"}</strong>
         </div>
@@ -57,7 +57,7 @@ export function SystemStatus() {
                     : "Unavailable"}
               </small>
             </li>
-          )) : <li><span className="murmur-button-loader" />Checking dependencies…</li>}
+          )) : <li><span className="swarmattice-button-loader" />Checking dependencies…</li>}
         </ul>
       </div>
     </details>

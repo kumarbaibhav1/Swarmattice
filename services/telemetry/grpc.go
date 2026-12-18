@@ -15,7 +15,7 @@ import (
 	"google.golang.org/grpc/reflection"
 	"google.golang.org/grpc/status"
 
-	telemetryv1 "github.com/kumarbaibhav1/Murmur/services/telemetry/gen/telemetry/v1"
+	telemetryv1 "github.com/kumarbaibhav1/Swarmattice/services/telemetry/gen/telemetry/v1"
 )
 
 type telemetryServer struct {

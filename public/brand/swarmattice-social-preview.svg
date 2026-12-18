@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-  <title id="title">Murmur — live agent swarm orchestration</title>
-  <desc id="desc">A dark neon product preview with the Murmur logo and a connected agent graph.</desc>
+  <title id="title">Swarmattice — live agent swarm orchestration</title>
+  <desc id="desc">A dark neon product preview with the Swarmattice logo and a connected agent graph.</desc>
   <defs>
     <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="translate(250 160) rotate(35) scale(650 420)" gradientUnits="userSpaceOnUse">
       <stop stop-color="#5b3cae" stop-opacity=".42"/><stop offset="1" stop-color="#08070d" stop-opacity="0"/>
@@ -22,7 +22,7 @@
     <circle cx="48" cy="67" r="4.5" fill="#67e8f9"/><circle cx="64" cy="29" r="4.5" fill="#c4b5fd"/>
     <circle cx="78" cy="67" r="4.5" fill="#67e8f9"/>
   </g>
-  <text x="86" y="256" fill="#f6f3ff" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="86" font-weight="740" letter-spacing="-3">Murmur</text>
+  <text x="86" y="256" fill="#f6f3ff" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="86" font-weight="740" letter-spacing="-3">Swarmattice</text>
   <text x="90" y="320" fill="#c8c2db" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30">One goal. A live, validated agent swarm.</text>
   <g transform="translate(90 375)" font-family="ui-monospace, SFMono-Regular, monospace" font-size="19">
     <rect width="176" height="44" rx="22" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".35"/>

@@ -1,4 +1,4 @@
-module github.com/kumarbaibhav1/Murmur/services/telemetry
+module github.com/kumarbaibhav1/Swarmattice/services/telemetry
 
 go 1.26.0
 

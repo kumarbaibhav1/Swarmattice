@@ -1,4 +1,4 @@
-.murmur-home-mode {
+.swarmattice-home-mode {
   display: grid;
   width: min(100%, 390px);
   min-width: 0;
@@ -11,7 +11,7 @@
   padding: 3px;
 }
 
-.murmur-home-mode button {
+.swarmattice-home-mode button {
   display: flex;
   min-height: 48px;
   align-items: flex-start;
@@ -30,11 +30,11 @@
   transition: background 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 
-.murmur-home-mode button:hover { color: var(--ink); }
-.murmur-home-mode button.is-active { background: var(--surface-active); color: var(--ink); }
-.murmur-home-mode small { color: var(--subtle); font-size: 8px; font-weight: 500; }
+.swarmattice-home-mode button:hover { color: var(--ink); }
+.swarmattice-home-mode button.is-active { background: var(--surface-active); color: var(--ink); }
+.swarmattice-home-mode small { color: var(--subtle); font-size: 8px; font-weight: 500; }
 
-.murmur-quick-chat {
+.swarmattice-quick-chat {
   display: flex;
   width: 100%;
   min-width: 0;
@@ -49,9 +49,9 @@
   backdrop-filter: blur(18px) saturate(112%);
 }
 
-.murmur-quick-chat.has-messages { height: min(520px, 54svh); }
+.swarmattice-quick-chat.has-messages { height: min(520px, 54svh); }
 
-.murmur-chat-empty {
+.swarmattice-chat-empty {
   display: grid;
   flex: 1;
   place-content: center;
@@ -60,10 +60,10 @@
   text-align: center;
 }
 
-.murmur-chat-empty strong { margin-top: 10px; color: var(--ink); font-size: 14px; }
-.murmur-chat-empty p { max-width: 54ch; margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.swarmattice-chat-empty strong { margin-top: 10px; color: var(--ink); font-size: 14px; }
+.swarmattice-chat-empty p { max-width: 54ch; margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
 
-.murmur-chat-thread {
+.swarmattice-chat-thread {
   display: flex;
   min-width: 0;
   min-height: 0;
@@ -74,12 +74,12 @@
   padding: 4px 4px 8px;
 }
 
-.murmur-chat-message {
+.swarmattice-chat-message {
   width: min(100%, 760px);
   color: var(--text);
 }
 
-.murmur-chat-message > span {
+.swarmattice-chat-message > span {
   display: block;
   margin-bottom: 5px;
   color: var(--subtle);
@@ -87,22 +87,22 @@
   font-size: 8px;
 }
 
-.murmur-chat-message > p { margin: 0; font-size: 12px; line-height: 1.65; white-space: pre-wrap; }
-.murmur-chat-message.is-user { align-self: flex-end; width: fit-content; max-width: 78%; border-radius: var(--radius-md); background: var(--surface-active); padding: 10px 12px; }
-.murmur-chat-message.is-user > span { color: var(--accent); }
-.murmur-chat-message.is-assistant { align-self: center; }
-.murmur-chat-message .murmur-md { font-size: 12px; }
+.swarmattice-chat-message > p { margin: 0; font-size: 12px; line-height: 1.65; white-space: pre-wrap; }
+.swarmattice-chat-message.is-user { align-self: flex-end; width: fit-content; max-width: 78%; border-radius: var(--radius-md); background: var(--surface-active); padding: 10px 12px; }
+.swarmattice-chat-message.is-user > span { color: var(--accent); }
+.swarmattice-chat-message.is-assistant { align-self: center; }
+.swarmattice-chat-message .swarmattice-md { font-size: 12px; }
 
-.murmur-chat-thinking {
+.swarmattice-chat-thinking {
   display: flex;
   align-items: center;
   gap: 7px;
   color: var(--cyan);
 }
 
-.murmur-chat-thinking svg { animation: murmur-live-glyph 1.4s ease-in-out infinite; }
+.swarmattice-chat-thinking svg { animation: swarmattice-live-glyph 1.4s ease-in-out infinite; }
 
-.murmur-chat-form {
+.swarmattice-chat-form {
   display: flex;
   min-width: 0;
   max-width: 100%;
@@ -115,9 +115,9 @@
   padding: 8px;
 }
 
-.murmur-chat-form:focus-within { border-color: var(--accent); }
+.swarmattice-chat-form:focus-within { border-color: var(--accent); }
 
-.murmur-chat-form textarea {
+.swarmattice-chat-form textarea {
   min-width: 0;
   flex: 1;
   resize: none;
@@ -131,9 +131,9 @@
   line-height: 1.5;
 }
 
-.murmur-chat-form textarea::placeholder { color: var(--muted); opacity: 1; }
+.swarmattice-chat-form textarea::placeholder { color: var(--muted); opacity: 1; }
 
-.murmur-chat-form button {
+.swarmattice-chat-form button {
   display: inline-flex;
   min-width: 96px;
   align-items: center;
@@ -150,9 +150,9 @@
   font-weight: 750;
 }
 
-.murmur-chat-form button:disabled { cursor: not-allowed; opacity: 0.46; }
+.swarmattice-chat-form button:disabled { cursor: not-allowed; opacity: 0.46; }
 
-.murmur-chat-examples {
+.swarmattice-chat-examples {
   display: flex;
   min-width: 0;
   max-width: 100%;
@@ -160,7 +160,7 @@
   gap: 7px;
 }
 
-.murmur-chat-examples button {
+.swarmattice-chat-examples button {
   min-height: 32px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -172,9 +172,9 @@
   font-size: 9px;
 }
 
-.murmur-chat-examples button:hover { border-color: var(--line-strong); color: var(--ink); }
+.swarmattice-chat-examples button:hover { border-color: var(--line-strong); color: var(--ink); }
 
-.murmur-chat-meta {
+.swarmattice-chat-meta {
   display: flex;
   min-height: 15px;
   justify-content: space-between;
@@ -184,18 +184,18 @@
   font-size: 8px;
 }
 
-.murmur-chat-error { margin: 0; color: var(--danger); font-size: 10px; }
+.swarmattice-chat-error { margin: 0; color: var(--danger); font-size: 10px; }
 
 @media (max-width: 640px) {
-  .murmur-home-mode { width: 100%; }
-  .murmur-quick-chat { padding: 12px; }
-  .murmur-chat-form { flex-direction: column; }
-  .murmur-chat-form button { min-height: 44px; }
-  .murmur-chat-message.is-user { max-width: 90%; }
-  .murmur-chat-examples { flex-wrap: nowrap; overflow-x: auto; }
-  .murmur-chat-examples button { flex: 0 0 auto; }
+  .swarmattice-home-mode { width: 100%; }
+  .swarmattice-quick-chat { padding: 12px; }
+  .swarmattice-chat-form { flex-direction: column; }
+  .swarmattice-chat-form button { min-height: 44px; }
+  .swarmattice-chat-message.is-user { max-width: 90%; }
+  .swarmattice-chat-examples { flex-wrap: nowrap; overflow-x: auto; }
+  .swarmattice-chat-examples button { flex: 0 0 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .murmur-chat-thinking svg { animation: none; }
+  .swarmattice-chat-thinking svg { animation: none; }
 }

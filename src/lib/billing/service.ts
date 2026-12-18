@@ -36,9 +36,9 @@ export async function startProCheckout(user: BillingUser) {
       {
         email: user.email,
         name: user.name,
-        metadata: { murmurUserId: user.id },
+        metadata: { swarmatticeUserId: user.id },
       },
-      { idempotencyKey: `murmur-customer-${user.id}` },
+      { idempotencyKey: `swarmattice-customer-${user.id}` },
     );
     customerId = customer.id;
     await saveStripeCustomer(user.id, customerId);
@@ -52,13 +52,13 @@ export async function startProCheckout(user: BillingUser) {
       client_reference_id: user.id,
       line_items: [{ price: priceId, quantity: 1 }],
       allow_promotion_codes: true,
-      metadata: { murmurUserId: user.id },
-      subscription_data: { metadata: { murmurUserId: user.id } },
+      metadata: { swarmatticeUserId: user.id },
+      subscription_data: { metadata: { swarmatticeUserId: user.id } },
       success_url: `${appUrl}/?billing=success`,
       cancel_url: `${appUrl}/?billing=cancelled`,
     },
     {
-      idempotencyKey: `murmur-checkout-${user.id}-${new Date().toISOString().slice(0, 13)}`,
+      idempotencyKey: `swarmattice-checkout-${user.id}-${new Date().toISOString().slice(0, 13)}`,
     },
   );
 
@@ -119,7 +119,7 @@ async function syncCheckout(event: Stripe.CheckoutSessionCompletedEvent) {
   const subscription = await currentSubscription(
     await getStripe().subscriptions.retrieve(subscriptionId),
   );
-  const userId = session.client_reference_id ?? session.metadata?.murmurUserId;
+  const userId = session.client_reference_id ?? session.metadata?.swarmatticeUserId;
   await syncStripeEvent({
     eventId: event.id,
     eventType: event.type,
@@ -145,7 +145,7 @@ async function syncSubscription(
     eventCreated: event.created,
     subscription,
     explicitUserId:
-      subscription.metadata.murmurUserId || event.data.object.metadata.murmurUserId || undefined,
+      subscription.metadata.swarmatticeUserId || event.data.object.metadata.swarmatticeUserId || undefined,
   });
 }
 

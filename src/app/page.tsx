@@ -10,7 +10,7 @@ import { getUserPlan } from "@/lib/billing/repository";
 import { getMcpTokenStatus } from "@/lib/mcp/service";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { MurmurBrand } from "@/components/ui/Brand";
+import { SwarmatticeBrand } from "@/components/ui/Brand";
 import { CheckIcon, GitHubIcon, WarningIcon } from "@/components/ui/Icons";
 
 export default async function Home({
@@ -27,10 +27,10 @@ export default async function Home({
   ]);
 
   return (
-    <main className="murmur-app">
-      <header className="murmur-header">
-        <MurmurBrand tagline="Live agent swarm orchestration" />
-        <div className="murmur-header-actions">
+    <main className="swarmattice-app">
+      <header className="swarmattice-header">
+        <SwarmatticeBrand tagline="Live agent swarm orchestration" />
+        <div className="swarmattice-header-actions">
           <NewSwarmButton />
           <SystemStatus />
           <LiveTokenMeter />
@@ -42,9 +42,9 @@ export default async function Home({
             }}
           />
           <a
-            aria-label="View Murmur source on GitHub"
-            className="murmur-icon-link"
-            href="https://github.com/kumarbaibhav1/Murmur"
+            aria-label="View Swarmattice source on GitHub"
+            className="swarmattice-icon-link"
+            href="https://github.com/kumarbaibhav1/Swarmattice"
             target="_blank"
             rel="noreferrer"
           >
@@ -56,12 +56,12 @@ export default async function Home({
       </header>
 
       {query.billing === "success" ? (
-        <div className="murmur-billing-notice is-success">
+        <div className="swarmattice-billing-notice is-success">
           <CheckIcon size={16} />
           <span>Payment received. Pro activates as soon as Stripe confirms the subscription.</span>
         </div>
       ) : query.billing === "cancelled" ? (
-        <div className="murmur-billing-notice">
+        <div className="swarmattice-billing-notice">
           <WarningIcon size={16} />
           <span>Checkout cancelled. Your plan was not changed.</span>
         </div>

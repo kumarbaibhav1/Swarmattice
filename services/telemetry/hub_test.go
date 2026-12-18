@@ -1,10 +1,11 @@
 package main
 
 import (
+	"sync/atomic"
 	"testing"
 	"time"
 
-	telemetryv1 "github.com/kumarbaibhav1/Murmur/services/telemetry/gen/telemetry/v1"
+	telemetryv1 "github.com/kumarbaibhav1/Swarmattice/services/telemetry/gen/telemetry/v1"
 )
 
 func testEvent(runID string, sequence int64) *telemetryv1.RunEvent {
@@ -48,20 +49,33 @@ func TestHubDropsSlowSubscriberWithoutStallingOthers(t *testing.T) {
 	defer releaseFast()
 
 	// The fast subscriber drains continuously; the slow one never reads.
-	received := make(chan int64, subscriberBuffer*4)
+	var lastSeen atomic.Int64
 	go func() {
 		for event := range fast {
-			received <- event.GetSequence()
+			lastSeen.Store(event.GetSequence())
 		}
 	}()
 
+	// Publish in batches smaller than the buffer and let the fast reader catch up
+	// between them. Without this pacing a tight publish loop can outrun the
+	// reader goroutine and evict the fast subscriber too, which made the test
+	// depend on scheduler timing (it failed without -race, passed with it).
+	const batch = subscriberBuffer / 4
 	published := int64(subscriberBuffer * 3)
 	done := make(chan struct{})
 	go func() {
+		defer close(done)
 		for i := int64(1); i <= published; i++ {
 			events.publish(testEvent("run-a", i))
+			if i%batch == 0 {
+				for lastSeen.Load() < i {
+					if events.subscriberCount() == 0 {
+						return
+					}
+					time.Sleep(time.Millisecond)
+				}
+			}
 		}
-		close(done)
 	}()
 
 	select {
@@ -89,16 +103,12 @@ func TestHubDropsSlowSubscriberWithoutStallingOthers(t *testing.T) {
 
 	// The fast subscriber must have seen the last event published after the
 	// eviction, proving the drop did not cost it anything.
-	deadline := time.After(2 * time.Second)
-	for {
-		select {
-		case sequence := <-received:
-			if sequence == published {
-				return
-			}
-		case <-deadline:
+	deadline := time.Now().Add(2 * time.Second)
+	for lastSeen.Load() != published {
+		if time.Now().After(deadline) {
 			t.Fatal("fast subscriber never received the final event")
 		}
+		time.Sleep(time.Millisecond)
 	}
 }
 

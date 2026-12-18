@@ -9,7 +9,7 @@ export function normalizeMarkdown(markdown: string) {
 
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="murmur-md">
+    <div className="swarmattice-md">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizeMarkdown(children)}</ReactMarkdown>
     </div>
   );
