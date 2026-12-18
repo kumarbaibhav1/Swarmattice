@@ -15,9 +15,9 @@ import {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="murmur-stat">
-      <span className="murmur-stat-val">{value}</span>
-      <span className="murmur-stat-label">{label}</span>
+    <div className="swarmattice-stat">
+      <span className="swarmattice-stat-val">{value}</span>
+      <span className="swarmattice-stat-label">{label}</span>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function SidePanel() {
       document.title = previousTitle;
       window.removeEventListener("afterprint", restoreTitle);
     };
-    document.title = `${readerTitle} - Murmur`;
+    document.title = `${readerTitle} - Swarmattice`;
     window.addEventListener("afterprint", restoreTitle, { once: true });
     window.print();
     window.setTimeout(restoreTitle, 60_000);
@@ -101,20 +101,20 @@ export function SidePanel() {
   }, []);
 
   return (
-    <aside className="murmur-side">
-      {error && <div className="murmur-error" role="alert"><WarningIcon size={17} /><span>{error}</span></div>}
+    <aside className="swarmattice-side">
+      {error && <div className="swarmattice-error" role="alert"><WarningIcon size={17} /><span>{error}</span></div>}
 
       {agent ? (
         <>
-          <div className="murmur-side-head">
-            <div className="murmur-deliverable-heading-row">
-              <span style={{ color: AGENT_META[agent.agentType].color }} className="murmur-side-label">
+          <div className="swarmattice-side-head">
+            <div className="swarmattice-deliverable-heading-row">
+              <span style={{ color: AGENT_META[agent.agentType].color }} className="swarmattice-side-label">
                 <AgentIcon type={agent.agentType} size={15} /> {AGENT_META[agent.agentType].label}
               </span>
               {agent.agentType === "synthesizer" && agent.output ? (
                 <button
                   ref={readerTriggerRef}
-                  className="murmur-deliverable-open"
+                  className="swarmattice-deliverable-open"
                   type="button"
                   onClick={openReader}
                   aria-haspopup="dialog"
@@ -126,15 +126,15 @@ export function SidePanel() {
             </div>
             <h3>{agent.title}</h3>
             {agent.score != null && (
-              <div className="murmur-verdict">
+              <div className="swarmattice-verdict">
                 Validator: <strong>{agent.score}/10</strong>
                 {agent.feedback && <p>{agent.feedback}</p>}
               </div>
             )}
           </div>
-          <div className="murmur-scroll">
+          <div className="swarmattice-scroll">
             {agent.output ? <Markdown>{agent.output}</Markdown> : (
-              <div className="murmur-empty-output">
+              <div className="swarmattice-empty-output">
                 <span><AgentIcon type={agent.agentType} size={20} /></span>
                 <p>Waiting for this agent&apos;s first output…</p>
               </div>
@@ -143,16 +143,16 @@ export function SidePanel() {
         </>
       ) : (
         <>
-          <div className={`murmur-side-head${final ? " murmur-deliverable-head" : ""}`}>
-            <div className="murmur-deliverable-heading-row">
-              <span className="murmur-side-label">
+          <div className={`swarmattice-side-head${final ? " swarmattice-deliverable-head" : ""}`}>
+            <div className="swarmattice-deliverable-heading-row">
+              <span className="swarmattice-side-label">
                 <SparklesIcon size={15} />
                 {runStatus === "running" ? "Swarm in progress" : runStatus === "done" ? "Final deliverable" : "Run briefing"}
               </span>
               {final ? (
                 <button
                   ref={readerTriggerRef}
-                  className="murmur-deliverable-open"
+                  className="swarmattice-deliverable-open"
                   type="button"
                   onClick={openReader}
                   aria-haspopup="dialog"
@@ -166,23 +166,23 @@ export function SidePanel() {
           </div>
 
           {stats && (
-            <div className="murmur-stats">
+            <div className="swarmattice-stats">
               <Stat label="agents" value={String(Object.keys(agents).length - 2)} />
               <Stat label="time" value={`${(stats.ms / 1000).toFixed(1)}s`} />
               <Stat label="tokens≈" value={`${((stats.tokensIn + stats.tokensOut) / 1000).toFixed(1)}k`} />
             </div>
           )}
 
-          <div className={`murmur-scroll${final ? " murmur-deliverable-preview" : ""}`}>
+          <div className={`swarmattice-scroll${final ? " swarmattice-deliverable-preview" : ""}`}>
             {final ? (
               <Markdown>{final}</Markdown>
             ) : runStatus === "running" ? (
-              <div className="murmur-thinking">
-                <p className="murmur-muted">Planner is decomposing the goal…</p>
-                {planThinking && <p className="murmur-plan-think">{planThinking}</p>}
+              <div className="swarmattice-thinking">
+                <p className="swarmattice-muted">Planner is decomposing the goal…</p>
+                {planThinking && <p className="swarmattice-plan-think">{planThinking}</p>}
               </div>
             ) : (
-              <div className="murmur-empty-output">
+              <div className="swarmattice-empty-output">
                 <span><SparklesIcon size={20} /></span>
                 <h4>Your result will land here</h4>
                 <p>
@@ -199,9 +199,9 @@ export function SidePanel() {
       {readerContent ? (
         <dialog
           ref={readerDialogRef}
-          className="murmur-deliverable-dialog"
-          aria-labelledby="murmur-deliverable-title"
-          aria-describedby="murmur-deliverable-description"
+          className="swarmattice-deliverable-dialog"
+          aria-labelledby="swarmattice-deliverable-title"
+          aria-describedby="swarmattice-deliverable-description"
           onCancel={(event) => {
             event.preventDefault();
             closeReader();
@@ -211,18 +211,18 @@ export function SidePanel() {
           }}
           onClose={() => setReaderOpen(false)}
         >
-          <section className="murmur-deliverable-reader">
-            <header className="murmur-deliverable-reader-head">
-              <div className="murmur-deliverable-reader-title">
+          <section className="swarmattice-deliverable-reader">
+            <header className="swarmattice-deliverable-reader-head">
+              <div className="swarmattice-deliverable-reader-title">
                 <span><SparklesIcon size={17} /></span>
                 <div>
-                  <h2 id="murmur-deliverable-title">{readerTitle}</h2>
-                  <p id="murmur-deliverable-description">
+                  <h2 id="swarmattice-deliverable-title">{readerTitle}</h2>
+                  <p id="swarmattice-deliverable-description">
                     Synthesized result from the completed swarm run.
                   </p>
                 </div>
               </div>
-              <div className="murmur-deliverable-reader-actions">
+              <div className="swarmattice-deliverable-reader-actions">
                 <button type="button" onClick={downloadPdf} title="Open the print dialog and choose Save as PDF">
                   <DownloadIcon size={14} />
                   Download PDF
@@ -232,7 +232,7 @@ export function SidePanel() {
                 </button>
                 <button
                   ref={readerCloseRef}
-                  className="murmur-deliverable-close"
+                  className="swarmattice-deliverable-close"
                   type="button"
                   onClick={closeReader}
                   aria-label={`Close ${readerTitle.toLowerCase()} reader`}
@@ -242,13 +242,13 @@ export function SidePanel() {
               </div>
             </header>
 
-            <div className="murmur-deliverable-reader-scroll">
-              <article className="murmur-deliverable-document">
+            <div className="swarmattice-deliverable-reader-scroll">
+              <article className="swarmattice-deliverable-document">
                 <Markdown>{readerContent}</Markdown>
               </article>
             </div>
 
-            <span className="murmur-deliverable-copy-status" aria-live="polite">
+            <span className="swarmattice-deliverable-copy-status" aria-live="polite">
               {copyStatus === "copied"
                 ? `${readerTitle} copied to the clipboard.`
                 : copyStatus === "error"

@@ -1,6 +1,6 @@
 /* Pre-run composer: scoped additions and overrides for GoalBar + Workspace. */
 
-.murmur-sr-only {
+.swarmattice-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -10,7 +10,7 @@
   white-space: nowrap;
 }
 
-.murmur-onboarding {
+.swarmattice-onboarding {
   position: relative;
   display: grid;
   min-height: 0;
@@ -23,35 +23,35 @@
   isolation: isolate;
 }
 
-.murmur-onboarding-media,
-.murmur-onboarding-scrim {
+.swarmattice-onboarding-media,
+.swarmattice-onboarding-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.murmur-onboarding-media {
+.swarmattice-onboarding-media {
   z-index: -3;
   background:
     radial-gradient(580px 280px at 50% 46%, rgb(55 48 110 / 34%), transparent 72%),
     linear-gradient(150deg, rgb(20 17 34 / 88%), rgb(8 7 13 / 96%));
 }
 
-.murmur-onboarding-media > video {
+.swarmattice-onboarding-media > video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0.32;
 }
 
-.murmur-onboarding-scrim {
+.swarmattice-onboarding-scrim {
   z-index: -2;
   background:
     linear-gradient(180deg, rgb(8 7 13 / 44%), rgb(8 7 13 / 74%)),
     radial-gradient(circle at 50% 42%, transparent 20%, rgb(8 7 13 / 64%) 86%);
 }
 
-.murmur-onboarding-content {
+.swarmattice-onboarding-content {
   display: flex;
   width: min(1040px, calc(100% - 48px));
   min-width: 0;
@@ -61,14 +61,14 @@
   padding: 34px 0;
 }
 
-.murmur-welcome-copy {
+.swarmattice-welcome-copy {
   width: 100%;
   min-width: 0;
   max-width: 720px;
   text-align: center;
 }
 
-.murmur-welcome-signal {
+.swarmattice-welcome-signal {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -77,7 +77,7 @@
   font-size: 10px;
 }
 
-.murmur-welcome-copy h1 {
+.swarmattice-welcome-copy h1 {
   margin: 10px 0 0;
   color: var(--ink);
   font-size: 34px;
@@ -87,7 +87,7 @@
   text-wrap: balance;
 }
 
-.murmur-welcome-copy p {
+.swarmattice-welcome-copy p {
   max-width: 62ch;
   margin: 9px auto 0;
   color: var(--muted);
@@ -96,7 +96,7 @@
   text-wrap: pretty;
 }
 
-.murmur-goalbar.is-onboarding {
+.swarmattice-goalbar.is-onboarding {
   width: 100%;
   border-color: var(--line-strong);
   background: rgb(16 14 25 / 90%);
@@ -104,53 +104,53 @@
   backdrop-filter: blur(18px) saturate(112%);
 }
 
-.murmur-goalbar.is-onboarding::before {
+.swarmattice-goalbar.is-onboarding::before {
   display: none;
 }
 
-.murmur-goalbar.is-onboarding .murmur-goalbar-head {
+.swarmattice-goalbar.is-onboarding .swarmattice-goalbar-head {
   margin-bottom: 10px;
 }
 
-.murmur-goalbar.is-onboarding .murmur-section-icon {
+.swarmattice-goalbar.is-onboarding .swarmattice-section-icon {
   width: 34px;
   height: 34px;
 }
 
-.murmur-goalbar.is-onboarding .murmur-goalbar-head h2 {
+.swarmattice-goalbar.is-onboarding .swarmattice-goalbar-head h2 {
   font-size: 15px;
 }
 
-.murmur-goalbar.is-onboarding .murmur-goalbar-head p {
+.swarmattice-goalbar.is-onboarding .swarmattice-goalbar-head p {
   max-width: 68ch;
   color: var(--muted);
   font-size: 11px;
 }
 
-.murmur-composer-field {
+.swarmattice-composer-field {
   position: relative;
   min-width: 0;
   flex: 1;
 }
 
-.murmur-composer-field .murmur-input {
+.swarmattice-composer-field .swarmattice-input {
   display: block;
   height: 100%;
 }
 
-.murmur-goalbar.is-onboarding .murmur-goalform {
+.swarmattice-goalbar.is-onboarding .swarmattice-goalform {
   gap: 8px;
   padding: 6px;
 }
 
-.murmur-goalbar.is-onboarding .murmur-input {
+.swarmattice-goalbar.is-onboarding .swarmattice-input {
   min-height: 76px;
   padding: 11px 12px 24px;
   font-size: 15px;
   line-height: 1.55;
 }
 
-.murmur-live-example {
+.swarmattice-live-example {
   position: absolute;
   top: 13px;
   right: 46px;
@@ -162,10 +162,10 @@
   pointer-events: none;
   text-overflow: ellipsis;
   white-space: nowrap;
-  animation: murmur-example-change 320ms var(--ease-out) both;
+  animation: swarmattice-example-change 320ms var(--ease-out) both;
 }
 
-.murmur-character-count {
+.swarmattice-character-count {
   position: absolute;
   right: 10px;
   bottom: 5px;
@@ -175,28 +175,28 @@
   pointer-events: none;
 }
 
-.murmur-goalbar:not(.is-onboarding) .murmur-character-count,
-.murmur-goalbar:not(.is-onboarding) .murmur-attachment-tools,
-.murmur-goalbar:not(.is-onboarding) .murmur-repo-form,
-.murmur-goalbar:not(.is-onboarding) .murmur-attachments,
-.murmur-goalbar:not(.is-onboarding) .murmur-mode-row,
-.murmur-goalbar:not(.is-onboarding) .murmur-attachment-error {
+.swarmattice-goalbar:not(.is-onboarding) .swarmattice-character-count,
+.swarmattice-goalbar:not(.is-onboarding) .swarmattice-attachment-tools,
+.swarmattice-goalbar:not(.is-onboarding) .swarmattice-repo-form,
+.swarmattice-goalbar:not(.is-onboarding) .swarmattice-attachments,
+.swarmattice-goalbar:not(.is-onboarding) .swarmattice-mode-row,
+.swarmattice-goalbar:not(.is-onboarding) .swarmattice-attachment-error {
   display: none;
 }
 
-.murmur-goalbar.is-onboarding .murmur-deploy {
+.swarmattice-goalbar.is-onboarding .swarmattice-deploy {
   min-width: 150px;
   flex-basis: 150px;
 }
 
-.murmur-attachment-tools {
+.swarmattice-attachment-tools {
   display: flex;
   align-items: center;
   gap: 7px;
   margin-top: 10px;
 }
 
-.murmur-file-input {
+.swarmattice-file-input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -205,7 +205,7 @@
   pointer-events: none;
 }
 
-.murmur-attachment-button {
+.swarmattice-attachment-button {
   display: inline-flex;
   min-height: 34px;
   align-items: center;
@@ -220,31 +220,31 @@
   transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 
-.murmur-attachment-button:hover:not(:disabled),
-.murmur-attachment-button:focus-visible {
+.swarmattice-attachment-button:hover:not(:disabled),
+.swarmattice-attachment-button:focus-visible {
   border-color: var(--line-strong);
   background: var(--surface-raised);
   color: var(--ink);
 }
 
-.murmur-attachment-button:disabled,
-.murmur-attachment-button[aria-disabled="true"] {
+.swarmattice-attachment-button:disabled,
+.swarmattice-attachment-button[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.48;
 }
 
-.murmur-file-input:focus-visible + .murmur-attachment-button {
+.swarmattice-file-input:focus-visible + .swarmattice-attachment-button {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
 
-.murmur-attachment-limits {
+.swarmattice-attachment-limits {
   margin-left: auto;
   color: var(--subtle);
   font-size: 9px;
 }
 
-.murmur-repo-form {
+.swarmattice-repo-form {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -256,7 +256,7 @@
   color: var(--muted);
 }
 
-.murmur-repo-form input {
+.swarmattice-repo-form input {
   min-width: 0;
   flex: 1;
   border: 0;
@@ -267,12 +267,12 @@
   font-size: 11px;
 }
 
-.murmur-repo-form input::placeholder {
+.swarmattice-repo-form input::placeholder {
   color: var(--subtle);
   opacity: 1;
 }
 
-.murmur-repo-form button {
+.swarmattice-repo-form button {
   min-height: 32px;
   border: 0;
   border-radius: var(--radius-sm);
@@ -284,12 +284,12 @@
   font-weight: 750;
 }
 
-.murmur-repo-form button:disabled {
+.swarmattice-repo-form button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
 
-.murmur-attachments {
+.swarmattice-attachments {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
@@ -298,7 +298,7 @@
   list-style: none;
 }
 
-.murmur-attachments li {
+.swarmattice-attachments li {
   display: flex;
   min-width: 0;
   max-width: min(310px, 100%);
@@ -311,7 +311,7 @@
   padding: 7px 7px 7px 9px;
 }
 
-.murmur-attachments li > span {
+.swarmattice-attachments li > span {
   display: flex;
   min-width: 0;
   flex: 1;
@@ -319,25 +319,25 @@
   gap: 2px;
 }
 
-.murmur-attachments strong,
-.murmur-attachments small {
+.swarmattice-attachments strong,
+.swarmattice-attachments small {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.murmur-attachments strong {
+.swarmattice-attachments strong {
   color: var(--text);
   font-size: 10px;
   font-weight: 650;
 }
 
-.murmur-attachments small {
+.swarmattice-attachments small {
   color: var(--muted);
   font-size: 8px;
 }
 
-.murmur-attachments li > button {
+.swarmattice-attachments li > button {
   display: grid;
   width: 28px;
   height: 28px;
@@ -350,19 +350,19 @@
   cursor: pointer;
 }
 
-.murmur-attachments li > button:hover {
+.swarmattice-attachments li > button:hover {
   background: var(--surface-active);
   color: var(--ink);
 }
 
-.murmur-mode-row {
+.swarmattice-mode-row {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-top: 9px;
 }
 
-.murmur-mode-selector {
+.swarmattice-mode-selector {
   display: inline-flex;
   flex: 0 0 auto;
   gap: 2px;
@@ -373,7 +373,7 @@
   padding: 3px;
 }
 
-.murmur-mode-selector legend {
+.swarmattice-mode-selector legend {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -381,18 +381,18 @@
   clip: rect(0 0 0 0);
 }
 
-.murmur-mode-selector label {
+.swarmattice-mode-selector label {
   position: relative;
   cursor: pointer;
 }
 
-.murmur-mode-selector input {
+.swarmattice-mode-selector input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.murmur-mode-selector label > span {
+.swarmattice-mode-selector label > span {
   display: grid;
   min-width: 48px;
   min-height: 28px;
@@ -404,28 +404,28 @@
   transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 
-.murmur-mode-selector input:checked + span {
+.swarmattice-mode-selector input:checked + span {
   background: var(--accent-soft);
   color: #cbbcff;
 }
 
-.murmur-mode-selector input:focus-visible + span {
+.swarmattice-mode-selector input:focus-visible + span {
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
 
-.murmur-mode-selector input:disabled + span {
+.swarmattice-mode-selector input:disabled + span {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.murmur-mode-row > p {
+.swarmattice-mode-row > p {
   margin: 0;
   color: var(--muted);
   font-size: 9px;
 }
 
-.murmur-attachment-error {
+.swarmattice-attachment-error {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -435,7 +435,7 @@
   line-height: 1.5;
 }
 
-.murmur-launch-relay {
+.swarmattice-launch-relay {
   display: flex;
   min-height: 28px;
   align-items: center;
@@ -449,43 +449,43 @@
   font-size: 9px;
 }
 
-.murmur-launch-relay > span {
+.swarmattice-launch-relay > span {
   display: inline-flex;
   gap: 3px;
 }
 
-.murmur-launch-relay i {
+.swarmattice-launch-relay i {
   width: 4px;
   height: 4px;
   border-radius: 50%;
   background: currentColor;
-  animation: murmur-relay-dot 900ms ease-in-out infinite;
+  animation: swarmattice-relay-dot 900ms ease-in-out infinite;
 }
 
-.murmur-launch-relay i:nth-child(2) { animation-delay: 120ms; }
-.murmur-launch-relay i:nth-child(3) { animation-delay: 240ms; }
+.swarmattice-launch-relay i:nth-child(2) { animation-delay: 120ms; }
+.swarmattice-launch-relay i:nth-child(3) { animation-delay: 240ms; }
 
-.murmur-onboarding-recents {
+.swarmattice-onboarding-recents {
   display: flex;
   width: min(780px, 100%);
   align-items: center;
   gap: 12px;
 }
 
-.murmur-onboarding-recents > span {
+.swarmattice-onboarding-recents > span {
   flex: 0 0 auto;
   color: var(--muted);
   font-size: 9px;
 }
 
-.murmur-onboarding-recents > div {
+.swarmattice-onboarding-recents > div {
   display: flex;
   min-width: 0;
   flex: 1;
   gap: 7px;
 }
 
-.murmur-onboarding-recents button {
+.swarmattice-onboarding-recents button {
   display: flex;
   min-width: 0;
   flex: 1;
@@ -501,12 +501,12 @@
   transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out);
 }
 
-.murmur-onboarding-recents button:hover {
+.swarmattice-onboarding-recents button:hover {
   border-color: var(--line-strong);
   background: var(--surface-raised);
 }
 
-.murmur-onboarding-recents strong {
+.swarmattice-onboarding-recents strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -514,7 +514,7 @@
   font-weight: 630;
 }
 
-.murmur-onboarding-recents small {
+.swarmattice-onboarding-recents small {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -522,72 +522,72 @@
   font-size: 8px;
 }
 
-.murmur-onboarding-recents small svg:nth-of-type(2) {
+.swarmattice-onboarding-recents small svg:nth-of-type(2) {
   margin-left: 4px;
 }
 
-.murmur-workspace-enter {
-  animation: murmur-workspace-enter 220ms var(--ease-out) both;
+.swarmattice-workspace-enter {
+  animation: swarmattice-workspace-enter 220ms var(--ease-out) both;
 }
 
-@keyframes murmur-example-change {
+@keyframes swarmattice-example-change {
   from { opacity: 0; transform: translateY(3px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes murmur-relay-dot {
+@keyframes swarmattice-relay-dot {
   0%, 100% { opacity: 0.35; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1); }
 }
 
-@keyframes murmur-workspace-enter {
+@keyframes swarmattice-workspace-enter {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-height: 820px) and (min-width: 821px) {
-  .murmur-onboarding-content { gap: 14px; padding: 18px 0; }
-  .murmur-welcome-copy h1 { margin-top: 6px; font-size: 28px; }
-  .murmur-welcome-copy p { margin-top: 5px; }
-  .murmur-goalbar.is-onboarding { padding: 14px; }
-  .murmur-goalbar.is-onboarding .murmur-goalbar-head { margin-bottom: 10px; }
-  .murmur-goalbar.is-onboarding .murmur-input { min-height: 68px; }
+  .swarmattice-onboarding-content { gap: 14px; padding: 18px 0; }
+  .swarmattice-welcome-copy h1 { margin-top: 6px; font-size: 28px; }
+  .swarmattice-welcome-copy p { margin-top: 5px; }
+  .swarmattice-goalbar.is-onboarding { padding: 14px; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-goalbar-head { margin-bottom: 10px; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-input { min-height: 68px; }
 }
 
 @media (max-width: 820px) {
-  .murmur-onboarding { min-height: calc(100svh - 96px); }
-  .murmur-onboarding-content { width: min(680px, calc(100% - 24px)); padding: 28px 0; }
-  .murmur-welcome-copy h1 { font-size: 28px; }
-  .murmur-goalbar.is-onboarding .murmur-goalform { flex-direction: column; }
-  .murmur-goalbar.is-onboarding .murmur-deploy { width: 100%; min-height: 44px; flex-basis: auto; }
-  .murmur-onboarding-recents { align-items: stretch; flex-direction: column; }
-  .murmur-onboarding-recents > span { align-self: flex-start; }
+  .swarmattice-onboarding { min-height: calc(100svh - 96px); }
+  .swarmattice-onboarding-content { width: min(680px, calc(100% - 24px)); padding: 28px 0; }
+  .swarmattice-welcome-copy h1 { font-size: 28px; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-goalform { flex-direction: column; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-deploy { width: 100%; min-height: 44px; flex-basis: auto; }
+  .swarmattice-onboarding-recents { align-items: stretch; flex-direction: column; }
+  .swarmattice-onboarding-recents > span { align-self: flex-start; }
 }
 
 @media (max-width: 560px) {
-  .murmur-onboarding { border-radius: var(--radius-md); }
-  .murmur-onboarding-content { gap: 16px; padding: 22px 0; }
-  .murmur-welcome-signal { font-size: 9px; }
-  .murmur-welcome-copy h1 { font-size: 24px; }
-  .murmur-welcome-copy p { font-size: 11px; }
-  .murmur-goalbar.is-onboarding { padding: 11px; }
-  .murmur-goalbar.is-onboarding .murmur-goalbar-head p { display: block; font-size: 9px; }
-  .murmur-goalbar.is-onboarding .murmur-key-hint { display: none; }
-  .murmur-goalbar.is-onboarding .murmur-input { min-height: 84px; font-size: 13px; }
-  .murmur-live-example { right: 28px; font-size: 13px; white-space: normal; }
-  .murmur-attachment-tools { flex-wrap: wrap; }
-  .murmur-attachment-limits { width: 100%; margin-left: 0; }
-  .murmur-mode-row { align-items: flex-start; flex-direction: column; gap: 6px; }
-  .murmur-mode-selector { width: 100%; }
-  .murmur-mode-selector label { flex: 1; }
-  .murmur-mode-selector label > span { min-width: 0; }
-  .murmur-onboarding-recents > div { width: 100%; flex-direction: column; }
+  .swarmattice-onboarding { border-radius: var(--radius-md); }
+  .swarmattice-onboarding-content { gap: 16px; padding: 22px 0; }
+  .swarmattice-welcome-signal { font-size: 9px; }
+  .swarmattice-welcome-copy h1 { font-size: 24px; }
+  .swarmattice-welcome-copy p { font-size: 11px; }
+  .swarmattice-goalbar.is-onboarding { padding: 11px; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-goalbar-head p { display: block; font-size: 9px; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-key-hint { display: none; }
+  .swarmattice-goalbar.is-onboarding .swarmattice-input { min-height: 84px; font-size: 13px; }
+  .swarmattice-live-example { right: 28px; font-size: 13px; white-space: normal; }
+  .swarmattice-attachment-tools { flex-wrap: wrap; }
+  .swarmattice-attachment-limits { width: 100%; margin-left: 0; }
+  .swarmattice-mode-row { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .swarmattice-mode-selector { width: 100%; }
+  .swarmattice-mode-selector label { flex: 1; }
+  .swarmattice-mode-selector label > span { min-width: 0; }
+  .swarmattice-onboarding-recents > div { width: 100%; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .murmur-live-example,
-  .murmur-launch-relay i,
-  .murmur-workspace-enter {
+  .swarmattice-live-example,
+  .swarmattice-launch-relay i,
+  .swarmattice-workspace-enter {
     animation: none;
   }
 }

@@ -1,6 +1,6 @@
-import { MurmurMark } from "./MurmurMark";
+import { SwarmatticeMark } from "./SwarmatticeMark";
 
-export function MurmurBrand({
+export function SwarmatticeBrand({
   compact = false,
   tagline,
 }: {
@@ -8,11 +8,11 @@ export function MurmurBrand({
   tagline?: string;
 }) {
   return (
-    <div className={`murmur-brand${compact ? " is-compact" : ""}`}>
-      <MurmurMark size={compact ? 34 : 42} />
-      <div className="murmur-brand-copy">
-        <span className="murmur-wordmark">Murmur</span>
-        {tagline ? <span className="murmur-tagline">{tagline}</span> : null}
+    <div className={`swarmattice-brand${compact ? " is-compact" : ""}`}>
+      <SwarmatticeMark size={compact ? 34 : 42} />
+      <div className="swarmattice-brand-copy">
+        <span className="swarmattice-wordmark">Swarmattice</span>
+        {tagline ? <span className="swarmattice-tagline">{tagline}</span> : null}
       </div>
     </div>
   );

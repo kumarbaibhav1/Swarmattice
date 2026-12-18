@@ -1,11 +1,11 @@
-.murmur-deliverable-heading-row {
+.swarmattice-deliverable-heading-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.murmur-deliverable-open {
+.swarmattice-deliverable-open {
   display: inline-flex;
   min-height: 34px;
   flex: 0 0 auto;
@@ -23,16 +23,16 @@
   transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 
-.murmur-deliverable-open:hover {
+.swarmattice-deliverable-open:hover {
   border-color: var(--accent);
   background: var(--surface-active);
   color: var(--ink);
 }
 
-.murmur-deliverable-open svg { color: var(--accent); }
+.swarmattice-deliverable-open svg { color: var(--accent); }
 
-.murmur-deliverable-preview .murmur-md table,
-.murmur-deliverable-reader .murmur-md table {
+.swarmattice-deliverable-preview .swarmattice-md table,
+.swarmattice-deliverable-reader .swarmattice-md table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
@@ -40,22 +40,22 @@
   overscroll-behavior-inline: contain;
 }
 
-.murmur-deliverable-preview .murmur-md th,
-.murmur-deliverable-preview .murmur-md td,
-.murmur-deliverable-reader .murmur-md th,
-.murmur-deliverable-reader .murmur-md td {
+.swarmattice-deliverable-preview .swarmattice-md th,
+.swarmattice-deliverable-preview .swarmattice-md td,
+.swarmattice-deliverable-reader .swarmattice-md th,
+.swarmattice-deliverable-reader .swarmattice-md td {
   min-width: 116px;
   overflow-wrap: normal;
   vertical-align: top;
   word-break: normal;
 }
 
-.murmur-deliverable-preview .murmur-md th:first-child,
-.murmur-deliverable-preview .murmur-md td:first-child {
+.swarmattice-deliverable-preview .swarmattice-md th:first-child,
+.swarmattice-deliverable-preview .swarmattice-md td:first-child {
   min-width: 138px;
 }
 
-.murmur-deliverable-dialog {
+.swarmattice-deliverable-dialog {
   width: calc(100vw - 24px);
   height: calc(100svh - 24px);
   max-width: none;
@@ -68,16 +68,16 @@
   padding: 0;
 }
 
-.murmur-deliverable-dialog[open] {
-  animation: murmur-deliverable-enter 180ms var(--ease-out) both;
+.swarmattice-deliverable-dialog[open] {
+  animation: swarmattice-deliverable-enter 180ms var(--ease-out) both;
 }
 
-.murmur-deliverable-dialog::backdrop {
+.swarmattice-deliverable-dialog::backdrop {
   background: rgb(4 3 8 / 80%);
   backdrop-filter: blur(12px);
 }
 
-.murmur-deliverable-reader {
+.swarmattice-deliverable-reader {
   display: flex;
   height: 100%;
   min-height: 0;
@@ -87,7 +87,7 @@
     var(--canvas);
 }
 
-.murmur-deliverable-reader-head {
+.swarmattice-deliverable-reader-head {
   display: flex;
   min-height: 64px;
   flex: 0 0 auto;
@@ -99,14 +99,14 @@
   padding: 10px 16px;
 }
 
-.murmur-deliverable-reader-title {
+.swarmattice-deliverable-reader-title {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 10px;
 }
 
-.murmur-deliverable-reader-title > span {
+.swarmattice-deliverable-reader-title > span {
   display: grid;
   width: 36px;
   height: 36px;
@@ -117,28 +117,28 @@
   color: var(--accent);
 }
 
-.murmur-deliverable-reader-title h2 {
+.swarmattice-deliverable-reader-title h2 {
   margin: 0;
   color: var(--ink);
   font-size: 14px;
   line-height: 1.35;
 }
 
-.murmur-deliverable-reader-title p {
+.swarmattice-deliverable-reader-title p {
   margin: 2px 0 0;
   color: var(--muted);
   font-size: 10px;
   line-height: 1.4;
 }
 
-.murmur-deliverable-reader-actions {
+.swarmattice-deliverable-reader-actions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: 8px;
 }
 
-.murmur-deliverable-reader-actions button {
+.swarmattice-deliverable-reader-actions button {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
@@ -155,88 +155,88 @@
   transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 
-.murmur-deliverable-reader-actions button:hover {
+.swarmattice-deliverable-reader-actions button:hover {
   border-color: var(--accent);
   background: var(--surface-active);
   color: var(--ink);
 }
 
-.murmur-deliverable-reader-actions .murmur-deliverable-close {
+.swarmattice-deliverable-reader-actions .swarmattice-deliverable-close {
   display: grid;
   width: 36px;
   padding: 0;
   place-items: center;
 }
 
-.murmur-deliverable-reader-scroll {
+.swarmattice-deliverable-reader-scroll {
   min-height: 0;
   flex: 1;
   overflow: auto;
   padding: 40px clamp(18px, 5vw, 72px) 72px;
 }
 
-.murmur-deliverable-document {
+.swarmattice-deliverable-document {
   width: min(100%, 1120px);
   margin: 0 auto;
 }
 
-.murmur-deliverable-reader .murmur-md {
+.swarmattice-deliverable-reader .swarmattice-md {
   color: var(--text);
   font-size: 15px;
   line-height: 1.76;
   overflow-wrap: break-word;
 }
 
-.murmur-deliverable-reader .murmur-md > :not(table):not(pre) {
+.swarmattice-deliverable-reader .swarmattice-md > :not(table):not(pre) {
   max-width: 72ch;
   margin-right: auto;
   margin-left: auto;
 }
 
-.murmur-deliverable-reader .murmur-md h1,
-.murmur-deliverable-reader .murmur-md h2,
-.murmur-deliverable-reader .murmur-md h3 {
+.swarmattice-deliverable-reader .swarmattice-md h1,
+.swarmattice-deliverable-reader .swarmattice-md h2,
+.swarmattice-deliverable-reader .swarmattice-md h3 {
   margin-top: 1.7em;
   margin-bottom: 0.55em;
   letter-spacing: -0.018em;
 }
 
-.murmur-deliverable-reader .murmur-md h1:first-child,
-.murmur-deliverable-reader .murmur-md h2:first-child,
-.murmur-deliverable-reader .murmur-md h3:first-child,
-.murmur-deliverable-reader .murmur-md p:first-child {
+.swarmattice-deliverable-reader .swarmattice-md h1:first-child,
+.swarmattice-deliverable-reader .swarmattice-md h2:first-child,
+.swarmattice-deliverable-reader .swarmattice-md h3:first-child,
+.swarmattice-deliverable-reader .swarmattice-md p:first-child {
   margin-top: 0;
 }
 
-.murmur-deliverable-reader .murmur-md h1 { font-size: 28px; }
-.murmur-deliverable-reader .murmur-md h2 { font-size: 21px; }
-.murmur-deliverable-reader .murmur-md h3 { font-size: 17px; }
-.murmur-deliverable-reader .murmur-md p { margin-top: 0.85em; margin-bottom: 0.85em; }
-.murmur-deliverable-reader .murmur-md ul,
-.murmur-deliverable-reader .murmur-md ol { margin-top: 0.85em; margin-bottom: 0.85em; padding-left: 1.5em; }
-.murmur-deliverable-reader .murmur-md li { margin: 0.35em 0; }
+.swarmattice-deliverable-reader .swarmattice-md h1 { font-size: 28px; }
+.swarmattice-deliverable-reader .swarmattice-md h2 { font-size: 21px; }
+.swarmattice-deliverable-reader .swarmattice-md h3 { font-size: 17px; }
+.swarmattice-deliverable-reader .swarmattice-md p { margin-top: 0.85em; margin-bottom: 0.85em; }
+.swarmattice-deliverable-reader .swarmattice-md ul,
+.swarmattice-deliverable-reader .swarmattice-md ol { margin-top: 0.85em; margin-bottom: 0.85em; padding-left: 1.5em; }
+.swarmattice-deliverable-reader .swarmattice-md li { margin: 0.35em 0; }
 
-.murmur-deliverable-reader .murmur-md table {
+.swarmattice-deliverable-reader .swarmattice-md table {
   margin: 26px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
 
-.murmur-deliverable-reader .murmur-md th,
-.murmur-deliverable-reader .murmur-md td {
+.swarmattice-deliverable-reader .swarmattice-md th,
+.swarmattice-deliverable-reader .swarmattice-md td {
   min-width: 170px;
   padding: 11px 14px;
   line-height: 1.55;
 }
 
-.murmur-deliverable-reader .murmur-md th {
+.swarmattice-deliverable-reader .swarmattice-md th {
   background: var(--surface-raised);
   color: var(--ink);
   font-weight: 700;
 }
 
-.murmur-deliverable-reader .murmur-md pre {
+.swarmattice-deliverable-reader .swarmattice-md pre {
   max-width: 100%;
   margin: 24px 0;
   padding: 16px;
@@ -244,9 +244,9 @@
   line-height: 1.65;
 }
 
-.murmur-deliverable-reader .murmur-md code { font-size: 0.86em; }
+.swarmattice-deliverable-reader .swarmattice-md code { font-size: 0.86em; }
 
-.murmur-deliverable-copy-status {
+.swarmattice-deliverable-copy-status {
   position: absolute;
   overflow: hidden;
   width: 1px;
@@ -256,31 +256,31 @@
   white-space: nowrap;
 }
 
-@keyframes murmur-deliverable-enter {
+@keyframes swarmattice-deliverable-enter {
   from { opacity: 0; transform: scale(0.992); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @media (max-width: 640px) {
-  .murmur-deliverable-dialog {
+  .swarmattice-deliverable-dialog {
     width: 100vw;
     height: 100svh;
     border: 0;
     border-radius: 0;
   }
 
-  .murmur-deliverable-reader-head { min-height: 58px; padding: 8px 10px; }
-  .murmur-deliverable-reader-title p { display: none; }
-  .murmur-deliverable-reader-actions { gap: 5px; }
-  .murmur-deliverable-reader-actions button { padding-inline: 9px; }
-  .murmur-deliverable-reader-actions button:not(.murmur-deliverable-close) svg { display: none; }
-  .murmur-deliverable-reader-scroll { padding: 28px 16px 56px; }
-  .murmur-deliverable-reader .murmur-md { font-size: 14px; }
-  .murmur-deliverable-reader .murmur-md h1 { font-size: 24px; }
-  .murmur-deliverable-reader .murmur-md h2 { font-size: 19px; }
-  .murmur-deliverable-reader .murmur-md h3 { font-size: 16px; }
-  .murmur-deliverable-reader .murmur-md th,
-  .murmur-deliverable-reader .murmur-md td { min-width: 150px; padding: 10px 12px; }
+  .swarmattice-deliverable-reader-head { min-height: 58px; padding: 8px 10px; }
+  .swarmattice-deliverable-reader-title p { display: none; }
+  .swarmattice-deliverable-reader-actions { gap: 5px; }
+  .swarmattice-deliverable-reader-actions button { padding-inline: 9px; }
+  .swarmattice-deliverable-reader-actions button:not(.swarmattice-deliverable-close) svg { display: none; }
+  .swarmattice-deliverable-reader-scroll { padding: 28px 16px 56px; }
+  .swarmattice-deliverable-reader .swarmattice-md { font-size: 14px; }
+  .swarmattice-deliverable-reader .swarmattice-md h1 { font-size: 24px; }
+  .swarmattice-deliverable-reader .swarmattice-md h2 { font-size: 19px; }
+  .swarmattice-deliverable-reader .swarmattice-md h3 { font-size: 16px; }
+  .swarmattice-deliverable-reader .swarmattice-md th,
+  .swarmattice-deliverable-reader .swarmattice-md td { min-width: 150px; padding: 10px 12px; }
 }
 
 @media print {
@@ -288,9 +288,9 @@
 
   body { overflow: visible !important; background: #f6f3ff !important; }
   body * { visibility: hidden !important; }
-  .murmur-deliverable-dialog,
-  .murmur-deliverable-dialog * { visibility: visible !important; }
-  .murmur-deliverable-dialog {
+  .swarmattice-deliverable-dialog,
+  .swarmattice-deliverable-dialog * { visibility: visible !important; }
+  .swarmattice-deliverable-dialog {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -300,21 +300,21 @@
     background: #f6f3ff !important;
     color: #171322 !important;
   }
-  .murmur-deliverable-reader { height: auto !important; background: #f6f3ff !important; }
-  .murmur-deliverable-reader-head { display: none !important; }
-  .murmur-deliverable-reader-scroll { overflow: visible !important; padding: 0 !important; }
-  .murmur-deliverable-document { width: 100% !important; }
-  .murmur-deliverable-reader .murmur-md,
-  .murmur-deliverable-reader .murmur-md strong,
-  .murmur-deliverable-reader .murmur-md h1,
-  .murmur-deliverable-reader .murmur-md h2,
-  .murmur-deliverable-reader .murmur-md h3 { color: #171322 !important; }
-  .murmur-deliverable-reader .murmur-md table { display: table; overflow: visible; }
-  .murmur-deliverable-reader .murmur-md th { background: #e1dbea !important; }
-  .murmur-deliverable-reader .murmur-md th,
-  .murmur-deliverable-reader .murmur-md td { min-width: 0; border-color: #aaa1b9 !important; }
+  .swarmattice-deliverable-reader { height: auto !important; background: #f6f3ff !important; }
+  .swarmattice-deliverable-reader-head { display: none !important; }
+  .swarmattice-deliverable-reader-scroll { overflow: visible !important; padding: 0 !important; }
+  .swarmattice-deliverable-document { width: 100% !important; }
+  .swarmattice-deliverable-reader .swarmattice-md,
+  .swarmattice-deliverable-reader .swarmattice-md strong,
+  .swarmattice-deliverable-reader .swarmattice-md h1,
+  .swarmattice-deliverable-reader .swarmattice-md h2,
+  .swarmattice-deliverable-reader .swarmattice-md h3 { color: #171322 !important; }
+  .swarmattice-deliverable-reader .swarmattice-md table { display: table; overflow: visible; }
+  .swarmattice-deliverable-reader .swarmattice-md th { background: #e1dbea !important; }
+  .swarmattice-deliverable-reader .swarmattice-md th,
+  .swarmattice-deliverable-reader .swarmattice-md td { min-width: 0; border-color: #aaa1b9 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .murmur-deliverable-dialog[open] { animation: none; }
+  .swarmattice-deliverable-dialog[open] { animation: none; }
 }

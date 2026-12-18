@@ -6,7 +6,7 @@
 - Set managed `DATABASE_URL`, `REDIS_URL`, and Kafka TLS/SASL variables. Kafka is
   required: readiness fails and new runs are rejected when the broker or topic is
   unavailable.
-- Use `MURMUR_EXECUTION_MODE=direct` only for a constrained Vercel showcase. For durable
+- Use `SWARMATTICE_EXECUTION_MODE=direct` only for a constrained Vercel showcase. For durable
   production execution, set it to `temporal` and configure the reachable Temporal
   address/namespace/task queue plus the always-on Worker below.
 - Set `STRIPE_SECRET_KEY`, `STRIPE_PRO_PRICE_ID`, and `STRIPE_WEBHOOK_SECRET`.
@@ -18,21 +18,38 @@
 
 1. Create an Aiven for Apache Kafka free-tier service in a region near `iad1`.
 2. Enable SASL authentication and `letsencrypt_sasl`, then create
-   `murmur.swarm.events` with two partitions.
+   `swarmattice.swarm.events` with two partitions.
 3. Add the service URI values to Vercel Production as `KAFKA_BROKERS` (use only
    `host:port`, without a URL scheme), `KAFKA_USERNAME`, and `KAFKA_PASSWORD`.
 4. Set `KAFKA_SSL=1`, `KAFKA_SASL_MECHANISM=scram-sha-256`, and
-   `KAFKA_SWARM_EVENTS_TOPIC=murmur.swarm.events`.
+   `KAFKA_SWARM_EVENTS_TOPIC=swarmattice.swarm.events`.
 
 If the SASL endpoint uses Aiven's project CA instead of a public Let's Encrypt
 certificate, add the complete PEM value as encrypted `KAFKA_CA_CERT`.
 
 Aiven may power off an inactive free service. A required Kafka dependency means
-Murmur will reject runs until that service is active again.
+Swarmattice will reject runs until that service is active again.
 
 ## Background services
 
 Deploy `Dockerfile.temporal` to an always-on container platform. Deploy `services/telemetry/Dockerfile` separately. Both must use managed endpoints, not Compose service names.
+
+The root `render.yaml` blueprint deploys `swarmattice-telemetry` on Render's
+free plan. The Temporal worker block is commented out because Render has no
+free background workers; the free deployment uses
+`SWARMATTICE_EXECUTION_MODE=direct` instead.
+
+### Temporal Cloud
+
+1. Create a namespace at https://cloud.temporal.io and an API key under
+   Settings > API Keys.
+2. On Vercel **and** on the worker, set `TEMPORAL_ADDRESS` to the namespace's
+   regional endpoint (e.g. `us-east-1.aws.api.temporal.io:7233`),
+   `TEMPORAL_NAMESPACE` to `<namespace>.<account-id>`, and `TEMPORAL_API_KEY`.
+   An API key enables TLS automatically.
+3. Set `SWARMATTICE_EXECUTION_MODE=temporal` on Vercel only once the worker is
+   running; with `direct`, runs execute inside the Vercel function and no
+   Temporal account or worker is needed.
 
 ## Live event transport
 
@@ -51,7 +68,7 @@ environment, and they must agree.
 2. Set `TELEMETRY_WS_ALLOWED_ORIGINS` on the telemetry service to the exact web
    origins, including scheme and no trailing slash — the production domain plus
    any preview domain that should be able to open the socket, e.g.
-   `https://murmur.vercel.app,https://murmur-git-main-<scope>.vercel.app`.
+   `https://swarmattice.vercel.app,https://swarmattice-git-main-<scope>.vercel.app`.
    A WebSocket handshake is a plain `GET`, so a CORS preflight never protects
    this endpoint; the allowlist is the only check.
 3. Set `NEXT_PUBLIC_TELEMETRY_WS_URL=wss://<service>.onrender.com/ws` on Vercel

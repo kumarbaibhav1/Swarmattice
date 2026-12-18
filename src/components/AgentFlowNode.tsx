@@ -42,28 +42,28 @@ export function AgentFlowNode({ data }: NodeProps<FlowNodeData>) {
   const live = active(data.status);
   return (
     <div
-      className={`murmur-node${live ? " is-live" : ""}${data.selected ? " is-selected" : ""}`}
+      className={`swarmattice-node${live ? " is-live" : ""}${data.selected ? " is-selected" : ""}`}
       style={{ "--agent-color": meta.color } as CSSProperties}
     >
-      <Handle type="target" position={Position.Top} className="murmur-handle" />
-      <div className="murmur-node-head">
-        <span className="murmur-agent-glyph">
+      <Handle type="target" position={Position.Top} className="swarmattice-handle" />
+      <div className="swarmattice-node-head">
+        <span className="swarmattice-agent-glyph">
           <AgentIcon type={data.agentType} size={16} />
         </span>
-        <div className="murmur-node-titles">
-          <span className="murmur-node-type">{meta.label}</span>
-          <span className="murmur-node-title">{data.title}</span>
+        <div className="swarmattice-node-titles">
+          <span className="swarmattice-node-type">{meta.label}</span>
+          <span className="swarmattice-node-title">{data.title}</span>
         </div>
         {data.score != null && (
-          <span className="murmur-score" title="Validator score">
+          <span className="swarmattice-score" title="Validator score">
             {data.score}/10
           </span>
         )}
       </div>
 
-      <div className="murmur-status">
+      <div className="swarmattice-status">
         <span
-          className="murmur-dot"
+          className="swarmattice-dot"
           style={{
             background: STATUS_DOT[data.status],
           }}
@@ -71,8 +71,8 @@ export function AgentFlowNode({ data }: NodeProps<FlowNodeData>) {
         {STATUS_LABEL[data.status]}
       </div>
 
-      {data.preview && <div className="murmur-preview">{data.preview}</div>}
-      <Handle type="source" position={Position.Bottom} className="murmur-handle" />
+      {data.preview && <div className="swarmattice-preview">{data.preview}</div>}
+      <Handle type="source" position={Position.Bottom} className="swarmattice-handle" />
     </div>
   );
 }

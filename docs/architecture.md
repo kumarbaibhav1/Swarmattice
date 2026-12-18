@@ -1,4 +1,4 @@
-# Murmur architecture
+# Swarmattice architecture
 
 ## Boundaries
 

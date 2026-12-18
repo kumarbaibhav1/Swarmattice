@@ -35,7 +35,7 @@ export function AuthForm() {
       router.push("/");
       router.refresh();
     } catch {
-      setError("Murmur could not reach the authentication service. Please try again.");
+      setError("Swarmattice could not reach the authentication service. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -47,9 +47,9 @@ export function AuthForm() {
   }
 
   return (
-    <div className="murmur-auth-card">
-      <div className="murmur-auth-card-head">
-        <span className="murmur-auth-icon"><RocketIcon size={20} /></span>
+    <div className="swarmattice-auth-card">
+      <div className="swarmattice-auth-card-head">
+        <span className="swarmattice-auth-icon"><RocketIcon size={20} /></span>
         <div>
           <h2>{mode === "sign-in" ? "Welcome back" : "Create your workspace"}</h2>
           <p>
@@ -60,7 +60,7 @@ export function AuthForm() {
         </div>
       </div>
 
-      <div className="murmur-auth-tabs" role="tablist" aria-label="Authentication mode">
+      <div className="swarmattice-auth-tabs" role="tablist" aria-label="Authentication mode">
         <button
           aria-selected={mode === "sign-in"}
           className={mode === "sign-in" ? "is-active" : ""}
@@ -81,11 +81,11 @@ export function AuthForm() {
         </button>
       </div>
 
-      <form onSubmit={submit} className="murmur-auth-form">
+      <form onSubmit={submit} className="swarmattice-auth-form">
         {mode === "sign-up" && (
           <label>
             <span>Name</span>
-            <span className="murmur-field">
+            <span className="swarmattice-field">
               <UserIcon size={17} />
               <input
                 value={name}
@@ -100,7 +100,7 @@ export function AuthForm() {
         )}
         <label>
           <span>Email</span>
-          <span className="murmur-field">
+          <span className="swarmattice-field">
             <MailIcon size={17} />
             <input
               type="email"
@@ -115,7 +115,7 @@ export function AuthForm() {
         </label>
         <label>
           <span>Password</span>
-          <span className="murmur-field">
+          <span className="swarmattice-field">
             <LockIcon size={17} />
             <input
               type="password"
@@ -128,10 +128,10 @@ export function AuthForm() {
             />
           </span>
         </label>
-        {error && <p className="murmur-auth-error" role="alert">{error}</p>}
-        <button type="submit" className="murmur-primary-button" disabled={busy} aria-busy={busy}>
+        {error && <p className="swarmattice-auth-error" role="alert">{error}</p>}
+        <button type="submit" className="swarmattice-primary-button" disabled={busy} aria-busy={busy}>
           {busy ? (
-            <><span className="murmur-button-loader" />Connecting…</>
+            <><span className="swarmattice-button-loader" />Connecting…</>
           ) : (
             <>{mode === "sign-up" ? "Create account" : "Sign in"}<RocketIcon size={17} /></>
           )}

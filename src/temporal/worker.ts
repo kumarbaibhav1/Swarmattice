@@ -1,4 +1,5 @@
 import { loadEnvConfig } from "@next/env";
+import { temporalConnectionOptions } from "./connectionOptions";
 import { DEFAULT_TEMPORAL_TASK_QUEUE } from "./constants";
 
 async function main() {
@@ -7,8 +8,9 @@ async function main() {
     import("@temporalio/worker"),
     import("./activities"),
   ]);
-  const address = process.env.TEMPORAL_ADDRESS ?? "localhost:7233";
-  const connection = await NativeConnection.connect({ address });
+  const connectionOptions = temporalConnectionOptions();
+  const { address } = connectionOptions;
+  const connection = await NativeConnection.connect(connectionOptions);
   const worker = await Worker.create({
     connection,
     namespace: process.env.TEMPORAL_NAMESPACE ?? "default",
@@ -17,7 +19,7 @@ async function main() {
     activities,
   });
 
-  console.log(`Murmur Temporal worker polling ${address}`);
+  console.log(`Swarmattice Temporal worker polling ${address}`);
   await worker.run();
 }
 

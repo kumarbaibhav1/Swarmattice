@@ -53,8 +53,8 @@ export async function storeSwarmImage(input: {
     const stored = await cloudinary.uploader.upload(input.dataUrl, {
       resource_type: "image",
       type: "authenticated",
-      folder: `murmur/run-context/${ownerHash}/${input.runId}`,
-      tags: ["murmur", "run-context"],
+      folder: `swarmattice/run-context/${ownerHash}/${input.runId}`,
+      tags: ["swarmattice", "run-context"],
       unique_filename: true,
       use_filename: false,
       overwrite: false,
@@ -69,6 +69,6 @@ export async function storeSwarmImage(input: {
     };
   } catch (error) {
     console.error("Cloudinary image storage failed", error);
-    throw new ImageStorageUnavailableError("Murmur could not store the attached image.");
+    throw new ImageStorageUnavailableError("Swarmattice could not store the attached image.");
   }
 }

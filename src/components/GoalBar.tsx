@@ -243,7 +243,7 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
           });
           imageBytes += file.size;
         } catch {
-          error = `Murmur could not read ${file.name}.`;
+          error = `Swarmattice could not read ${file.name}.`;
         }
         continue;
       }
@@ -274,7 +274,7 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
         });
         textBytes += file.size;
       } catch {
-        error = `Murmur could not read ${file.name}.`;
+        error = `Swarmattice could not read ${file.name}.`;
       }
     }
 
@@ -309,24 +309,24 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
 
   return (
     <section
-      className={`murmur-goalbar${onboarding ? " is-onboarding" : ""}${busy ? " is-live" : ""}`}
-      aria-labelledby="murmur-goal-title"
+      className={`swarmattice-goalbar${onboarding ? " is-onboarding" : ""}${busy ? " is-live" : ""}`}
+      aria-labelledby="swarmattice-goal-title"
     >
-      <div className="murmur-goalbar-head">
+      <div className="swarmattice-goalbar-head">
         <div>
-          <span className="murmur-section-icon"><SparklesIcon size={onboarding ? 19 : 16} /></span>
+          <span className="swarmattice-section-icon"><SparklesIcon size={onboarding ? 19 : 16} /></span>
           <div>
-            <h2 id="murmur-goal-title">
+            <h2 id="swarmattice-goal-title">
               {onboarding ? "Describe the outcome" : "What should the swarm solve?"}
             </h2>
             <p>
               {onboarding
-                ? "Add the context that matters. Murmur will plan, delegate, verify, and synthesize the work."
-                : "Give it a complex outcome. Murmur will plan the path and verify the work."}
+                ? "Add the context that matters. Swarmattice will plan, delegate, verify, and synthesize the work."
+                : "Give it a complex outcome. Swarmattice will plan the path and verify the work."}
             </p>
           </div>
         </div>
-        <span className={`murmur-key-hint${busy ? " is-live" : ""}`} aria-live="polite">
+        <span className={`swarmattice-key-hint${busy ? " is-live" : ""}`} aria-live="polite">
           {busy ? "Live orchestration" : "⌘ ↵ to deploy"}
         </span>
       </div>
@@ -336,9 +336,9 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
           event.preventDefault();
           submit(goal);
         }}
-        className="murmur-goalform"
+        className="swarmattice-goalform"
       >
-        <div className="murmur-composer-field">
+        <div className="swarmattice-composer-field">
           <textarea
             value={goal}
             onChange={(event) => setGoal(event.target.value)}
@@ -350,47 +350,47 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
                 submit(goal);
               }
             }}
-            className="murmur-input"
+            className="swarmattice-input"
             disabled={busy}
             rows={onboarding ? 3 : 2}
             maxLength={2000}
             aria-label="Swarm goal"
-            aria-describedby={attachmentError ? "murmur-attachment-error" : undefined}
+            aria-describedby={attachmentError ? "swarmattice-attachment-error" : undefined}
           />
           {onboarding && !goal && !focused ? (
-            <span className="murmur-live-example" key={exampleIndex} aria-hidden="true">
+            <span className="swarmattice-live-example" key={exampleIndex} aria-hidden="true">
               {LIVE_EXAMPLES[exampleIndex]}
             </span>
           ) : null}
-          <span className="murmur-character-count" aria-live="off">{goal.length}/2000</span>
+          <span className="swarmattice-character-count" aria-live="off">{goal.length}/2000</span>
         </div>
 
         <button
           type="submit"
-          className="murmur-primary-button murmur-deploy"
+          className="swarmattice-primary-button swarmattice-deploy"
           disabled={busy || goal.trim().length < 4}
         >
           {busy
-            ? <><span className="murmur-button-loader" />Swarming…</>
+            ? <><span className="swarmattice-button-loader" />Swarming…</>
             : <><RocketIcon size={18} />Deploy swarm</>}
         </button>
       </form>
 
-      <div className="murmur-attachment-tools">
+      <div className="swarmattice-attachment-tools">
         <input
           id={fileInputId}
-          className="murmur-file-input"
+          className="swarmattice-file-input"
           type="file"
           multiple
           accept="image/png,image/jpeg,image/webp,image/gif,text/*,.json,.md,.csv,.js,.jsx,.ts,.tsx,.py,.go,.rs,.java,.c,.cc,.cpp,.sql,.yaml,.yml,.toml"
           onChange={addFiles}
           disabled={busy || attachments.length >= MAX_ATTACHMENTS}
         />
-        <label className="murmur-attachment-button" htmlFor={fileInputId} aria-disabled={busy || attachments.length >= MAX_ATTACHMENTS}>
+        <label className="swarmattice-attachment-button" htmlFor={fileInputId} aria-disabled={busy || attachments.length >= MAX_ATTACHMENTS}>
           <LayersIcon size={15} /> Add files
         </label>
         <button
-          className="murmur-attachment-button"
+          className="swarmattice-attachment-button"
           type="button"
           onClick={() => setRepoOpen((open) => !open)}
           disabled={busy || attachments.length >= MAX_ATTACHMENTS}
@@ -398,11 +398,11 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
         >
           <GitHubIcon size={15} /> GitHub repository
         </button>
-        <span className="murmur-attachment-limits">4 items · text 32 KB each · images 1 MB each · 3 MB request</span>
+        <span className="swarmattice-attachment-limits">4 items · text 32 KB each · images 1 MB each · 3 MB request</span>
       </div>
 
-      <div className="murmur-mode-row">
-        <fieldset className="murmur-mode-selector">
+      <div className="swarmattice-mode-row">
+        <fieldset className="swarmattice-mode-selector">
           <legend>Swarm depth</legend>
           {SWARM_MODES.map((option) => (
             <label key={option.value}>
@@ -422,12 +422,12 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
       </div>
 
       {repoOpen ? (
-        <form className="murmur-repo-form" onSubmit={addRepository}>
+        <form className="swarmattice-repo-form" onSubmit={addRepository}>
           <GitHubIcon size={16} />
-          <label htmlFor="murmur-repository-url" className="murmur-sr-only">Public GitHub repository URL</label>
+          <label htmlFor="swarmattice-repository-url" className="swarmattice-sr-only">Public GitHub repository URL</label>
           <input
             ref={repoInputRef}
-            id="murmur-repository-url"
+            id="swarmattice-repository-url"
             type="url"
             value={repoValue}
             onChange={(event) => setRepoValue(event.target.value)}
@@ -439,7 +439,7 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
       ) : null}
 
       {attachments.length ? (
-        <ul className="murmur-attachments" aria-label="Attached context">
+        <ul className="swarmattice-attachments" aria-label="Attached context">
           {attachments.map((item) => (
             <li key={item.id}>
               {item.kind === "github" ? <GitHubIcon size={14} /> : <LayersIcon size={14} />}
@@ -469,23 +469,23 @@ export function GoalBar({ mode = "compact" }: GoalBarProps) {
       ) : null}
 
       {attachmentError ? (
-        <p className="murmur-attachment-error" id="murmur-attachment-error" role="alert">
+        <p className="swarmattice-attachment-error" id="swarmattice-attachment-error" role="alert">
           <WarningIcon size={14} /> {attachmentError}
         </p>
       ) : null}
       {busy && !planSummary ? (
-        <div className="murmur-launch-relay" role="status" aria-live="polite">
+        <div className="swarmattice-launch-relay" role="status" aria-live="polite">
           <span aria-hidden="true"><i /><i /><i /></span>
           Securing context and planning the first handoffs…
         </div>
       ) : null}
 
-      <div className="murmur-goalbar-foot">
-        <div className="murmur-examples" aria-label="Example goals">
+      <div className="swarmattice-goalbar-foot">
+        <div className="swarmattice-examples" aria-label="Example goals">
           {EXAMPLES.map((example) => (
             <button
               key={example.label}
-              className="murmur-chip"
+              className="swarmattice-chip"
               onClick={() => setGoal(example.goal)}
               disabled={busy}
               type="button"

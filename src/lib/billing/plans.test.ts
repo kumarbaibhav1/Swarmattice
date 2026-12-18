@@ -12,10 +12,10 @@ describe("runAllowance", () => {
   });
 
   it("accepts positive environment overrides and rejects invalid ones", () => {
-    vi.stubEnv("MURMUR_FREE_RUNS_PER_WINDOW", "7");
-    vi.stubEnv("MURMUR_FREE_MAX_RUNS_PER_WINDOW", "2");
-    vi.stubEnv("MURMUR_PRO_RUNS_PER_WINDOW", "not-a-number");
-    vi.stubEnv("MURMUR_RUN_WINDOW_SECONDS", "900");
+    vi.stubEnv("SWARMATTICE_FREE_RUNS_PER_WINDOW", "7");
+    vi.stubEnv("SWARMATTICE_FREE_MAX_RUNS_PER_WINDOW", "2");
+    vi.stubEnv("SWARMATTICE_PRO_RUNS_PER_WINDOW", "not-a-number");
+    vi.stubEnv("SWARMATTICE_RUN_WINDOW_SECONDS", "900");
     expect(runAllowance("free")).toEqual({ limit: 7, windowSeconds: 900 });
     expect(runAllowance("pro")).toEqual({ limit: 100, windowSeconds: 900 });
     expect(maxRunAllowance("free")).toEqual({ limit: 2, windowSeconds: 900 });

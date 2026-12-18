@@ -26,7 +26,7 @@ export function AuthSwarmGraph() {
       if (motionPreference.matches) return;
 
       scope = createScope({ root }).add(() => {
-        animate(".murmur-auth-edge-path", {
+        animate(".swarmattice-auth-edge-path", {
           strokeDashoffset: -26,
           delay: stagger(140),
           duration: 1400,
@@ -34,7 +34,7 @@ export function AuthSwarmGraph() {
           loop: true,
         });
 
-        animate(".murmur-auth-status.is-live", {
+        animate(".swarmattice-auth-status.is-live", {
           opacity: 1,
           scale: 1.28,
           delay: stagger(220),
@@ -58,43 +58,43 @@ export function AuthSwarmGraph() {
   return (
     <div
       ref={root}
-      className="murmur-auth-graph"
+      className="swarmattice-auth-graph"
       role="img"
       aria-label="Example swarm flow: the planner delegates to research and analysis, then both feed synthesis."
     >
       <svg
-        className="murmur-auth-edges"
+        className="swarmattice-auth-edges"
         viewBox="0 0 640 232"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
         {EDGES.map((path) => (
           <g key={path}>
-            <path className="murmur-auth-edge-line" d={path} />
-            <path className="murmur-auth-edge-path" d={path} />
+            <path className="swarmattice-auth-edge-line" d={path} />
+            <path className="swarmattice-auth-edge-path" d={path} />
           </g>
         ))}
       </svg>
 
-      <div className="murmur-auth-node is-planner">
+      <div className="swarmattice-auth-node is-planner">
         <AgentIcon type="planner" size={17} />
         <span>Planner</span>
-        <small><i className="murmur-auth-status" />Task graph ready</small>
+        <small><i className="swarmattice-auth-status" />Task graph ready</small>
       </div>
-      <div className="murmur-auth-node is-research">
+      <div className="swarmattice-auth-node is-research">
         <AgentIcon type="researcher" size={17} />
         <span>Research</span>
-        <small><i className="murmur-auth-status is-live" />Running</small>
+        <small><i className="swarmattice-auth-status is-live" />Running</small>
       </div>
-      <div className="murmur-auth-node is-analysis">
+      <div className="swarmattice-auth-node is-analysis">
         <AgentIcon type="analyst" size={17} />
         <span>Analysis</span>
-        <small><i className="murmur-auth-status is-live" />Running</small>
+        <small><i className="swarmattice-auth-status is-live" />Running</small>
       </div>
-      <div className="murmur-auth-node is-synthesis">
+      <div className="swarmattice-auth-node is-synthesis">
         <AgentIcon type="synthesizer" size={17} />
         <span>Synthesis</span>
-        <small><i className="murmur-auth-status" />Waiting on 2 agents</small>
+        <small><i className="swarmattice-auth-status" />Waiting on 2 agents</small>
       </div>
     </div>
   );

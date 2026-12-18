@@ -24,7 +24,7 @@ export function LiveTokenMeter() {
 
   return (
     <div
-      className={`murmur-token-meter${live ? " is-live" : ""}`}
+      className={`swarmattice-token-meter${live ? " is-live" : ""}`}
       aria-label={`${tokens.toLocaleString()} approximate tokens${live ? " used so far" : " used"}`}
     >
       <RadioIcon size={14} />

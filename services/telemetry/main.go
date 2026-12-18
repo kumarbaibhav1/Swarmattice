@@ -21,7 +21,7 @@ import (
 	"github.com/twmb/franz-go/pkg/sasl/plain"
 	"github.com/twmb/franz-go/pkg/sasl/scram"
 
-	telemetryv1 "github.com/kumarbaibhav1/Murmur/services/telemetry/gen/telemetry/v1"
+	telemetryv1 "github.com/kumarbaibhav1/Swarmattice/services/telemetry/gen/telemetry/v1"
 )
 
 type config struct {
@@ -235,17 +235,17 @@ func routes(ctx context.Context, stats *metrics, events *hub, wsOrigins []string
 	})
 	mux.HandleFunc("GET /metrics", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("content-type", "text/plain; version=0.0.4")
-		writeGauge(w, "murmur_consumer_up", boolValue(stats.consumerUp.Load()))
-		writeCounter(w, "murmur_events_consumed_total", stats.events.Load())
-		writeCounter(w, "murmur_invalid_events_total", stats.invalidEvents.Load())
-		writeCounter(w, "murmur_runs_started_total", stats.runsStarted.Load())
-		writeCounter(w, "murmur_runs_completed_total", stats.runsCompleted.Load())
-		writeCounter(w, "murmur_run_errors_total", stats.runErrors.Load())
-		writeCounter(w, "murmur_agent_spawns_total", stats.agentSpawns.Load())
-		writeCounter(w, "murmur_token_chunks_total", stats.tokenChunks.Load())
-		writeGauge(w, "murmur_last_event_timestamp_milliseconds", stats.lastEventAt.Load())
-		writeGauge(w, "murmur_stream_subscribers", events.subscriberCount())
-		writeCounter(w, "murmur_slow_subscribers_dropped_total", events.droppedCount())
+		writeGauge(w, "swarmattice_consumer_up", boolValue(stats.consumerUp.Load()))
+		writeCounter(w, "swarmattice_events_consumed_total", stats.events.Load())
+		writeCounter(w, "swarmattice_invalid_events_total", stats.invalidEvents.Load())
+		writeCounter(w, "swarmattice_runs_started_total", stats.runsStarted.Load())
+		writeCounter(w, "swarmattice_runs_completed_total", stats.runsCompleted.Load())
+		writeCounter(w, "swarmattice_run_errors_total", stats.runErrors.Load())
+		writeCounter(w, "swarmattice_agent_spawns_total", stats.agentSpawns.Load())
+		writeCounter(w, "swarmattice_token_chunks_total", stats.tokenChunks.Load())
+		writeGauge(w, "swarmattice_last_event_timestamp_milliseconds", stats.lastEventAt.Load())
+		writeGauge(w, "swarmattice_stream_subscribers", events.subscriberCount())
+		writeCounter(w, "swarmattice_slow_subscribers_dropped_total", events.droppedCount())
 	})
 	return mux
 }
@@ -289,8 +289,8 @@ func loadConfig() (config, error) {
 	}
 	return config{
 		brokers:       brokers,
-		topic:         env("KAFKA_SWARM_EVENTS_TOPIC", "murmur.swarm.events"),
-		groupID:       env("KAFKA_TELEMETRY_GROUP_ID", "murmur-telemetry-v1"),
+		topic:         env("KAFKA_SWARM_EVENTS_TOPIC", "swarmattice.swarm.events"),
+		groupID:       env("KAFKA_TELEMETRY_GROUP_ID", "swarmattice-telemetry-v1"),
 		address:       ":" + port,
 		grpcAddress:   ":" + grpcPort,
 		wsOrigins:     splitNonEmpty(env("TELEMETRY_WS_ALLOWED_ORIGINS", "http://localhost:3000")),
@@ -305,7 +305,7 @@ func loadConfig() (config, error) {
 func kafkaOptions(cfg config) ([]kgo.Opt, error) {
 	options := []kgo.Opt{
 		kgo.SeedBrokers(cfg.brokers...),
-		kgo.ClientID("murmur-go-telemetry"),
+		kgo.ClientID("swarmattice-go-telemetry"),
 		kgo.ConsumerGroup(cfg.groupID),
 		kgo.ConsumeTopics(cfg.topic),
 		kgo.DisableAutoCommit(),

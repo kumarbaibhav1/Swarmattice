@@ -6,12 +6,12 @@ import {
   saveMcpToken,
 } from "./repository";
 
-const TOKEN_LABEL = "murmur_mcp_";
-const TOKEN_PATTERN = /^murmur_mcp_[A-Za-z0-9_-]{43}$/;
+const TOKEN_LABEL = "swarmattice_mcp_";
+const TOKEN_PATTERN = /^swarmattice_mcp_[A-Za-z0-9_-]{43}$/;
 const DISPLAY_PREFIX_LENGTH = TOKEN_LABEL.length + 6;
 
 export interface IssuedMcpToken {
-  /** Only returned at issuance. Murmur does not persist the raw token. */
+  /** Only returned at issuance. Swarmattice does not persist the raw token. */
   token: string;
   prefix: string;
   createdAt: Date;

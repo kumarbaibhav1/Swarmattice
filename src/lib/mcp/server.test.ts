@@ -8,14 +8,14 @@ const runs = vi.hoisted(() => ({
 
 vi.mock("./runs", () => runs);
 
-import { createMurmurMcpServer } from "./server";
+import { createSwarmatticeMcpServer } from "./server";
 
 async function requestMcp(body: unknown) {
-  const server = createMurmurMcpServer("owner-user");
+  const server = createSwarmatticeMcpServer("owner-user");
   const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
   await server.connect(transport);
   return transport.handleRequest(
-    new Request("https://murmur.example/api/mcp", {
+    new Request("https://swarmattice.example/api/mcp", {
       method: "POST",
       headers: {
         accept: "application/json, text/event-stream",
@@ -26,7 +26,7 @@ async function requestMcp(body: unknown) {
   );
 }
 
-describe("Murmur MCP server", () => {
+describe("Swarmattice MCP server", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("negotiates Streamable HTTP and advertises only read-only tools", async () => {
@@ -37,13 +37,13 @@ describe("Murmur MCP server", () => {
       params: {
         protocolVersion: "2025-11-25",
         capabilities: {},
-        clientInfo: { name: "murmur-test", version: "1.0.0" },
+        clientInfo: { name: "swarmattice-test", version: "1.0.0" },
       },
     });
 
     expect(response.status).toBe(200);
     const payload = await response.json();
-    expect(payload.result.serverInfo.name).toBe("murmur");
+    expect(payload.result.serverInfo.name).toBe("swarmattice");
     expect(payload.result.capabilities.tools).toBeDefined();
   });
 

@@ -11,6 +11,6 @@ const { executeSwarm } = proxyActivities<typeof activities>({
   retry: { maximumAttempts: 1 },
 });
 
-export async function murmurSwarmWorkflow(input: SwarmWorkflowInput) {
+export async function swarmatticeSwarmWorkflow(input: SwarmWorkflowInput) {
   await executeSwarm(input);
 }

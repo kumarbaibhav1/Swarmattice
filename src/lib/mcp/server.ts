@@ -9,22 +9,22 @@ const READ_ONLY = {
   openWorldHint: false,
 } as const;
 
-export function createMurmurMcpServer(ownerId: string) {
+export function createSwarmatticeMcpServer(ownerId: string) {
   const server = new McpServer(
-    { name: "murmur", version: "1.0.0" },
+    { name: "swarmattice", version: "1.0.0" },
     {
       instructions:
-        "Read-only access to this Murmur account. Call list_runs to discover retained runs, then " +
+        "Read-only access to this Swarmattice account. Call list_runs to discover retained runs, then " +
         "get_final_deliverable with a runId. Deliverables can include source-linked live web research " +
-        "from Murmur's Researcher agent. Run data is available only during Murmur's server retention window.",
+        "from Swarmattice's Researcher agent. Run data is available only during Swarmattice's server retention window.",
     },
   );
 
   server.registerTool(
     "list_runs",
     {
-      title: "List Murmur runs",
-      description: "List recent runs owned by the connected Murmur account.",
+      title: "List Swarmattice runs",
+      description: "List recent runs owned by the connected Swarmattice account.",
       inputSchema: {
         limit: z.number().int().min(1).max(50).optional().describe("Maximum runs to return (1-50)."),
       },
@@ -34,7 +34,7 @@ export function createMurmurMcpServer(ownerId: string) {
       const runs = await listOwnedRuns(ownerId, limit ?? 20);
       const output = {
         runs,
-        retentionNote: "Only runs still inside Murmur's server retention window are available.",
+        retentionNote: "Only runs still inside Swarmattice's server retention window are available.",
       };
       return {
         content: [{ type: "text", text: JSON.stringify(output, null, 2) }],
@@ -49,7 +49,7 @@ export function createMurmurMcpServer(ownerId: string) {
       title: "Get final deliverable",
       description:
         "Read the final Markdown deliverable, including any retained Researcher source links, for " +
-        "one run owned by this Murmur account.",
+        "one run owned by this Swarmattice account.",
       inputSchema: {
         runId: z.uuid().describe("Run ID returned by list_runs."),
       },

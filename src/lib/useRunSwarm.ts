@@ -47,7 +47,7 @@ export function useRunSwarm() {
         return;
       }
 
-      const runId = res.headers.get("x-murmur-run-id");
+      const runId = res.headers.get("x-swarmattice-run-id");
       if (runId) setRunId(runId);
 
       await consumeRunStream({

@@ -6,23 +6,23 @@ afterEach(() => vi.unstubAllEnvs());
 describe("Kafka infrastructure configuration", () => {
   it("builds a hosted SASL/TLS configuration", () => {
     vi.stubEnv("KAFKA_BROKERS", "kafka.example.com:12345");
-    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "murmur.swarm.events");
+    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "swarmattice.swarm.events");
     vi.stubEnv("KAFKA_SSL", "1");
     vi.stubEnv("KAFKA_SASL_MECHANISM", "scram-sha-256");
-    vi.stubEnv("KAFKA_USERNAME", "murmur");
+    vi.stubEnv("KAFKA_USERNAME", "swarmattice");
     vi.stubEnv("KAFKA_PASSWORD", "secret");
 
     expect(getKafkaConfig()).toMatchObject({
       brokers: ["kafka.example.com:12345"],
-      topic: "murmur.swarm.events",
+      topic: "swarmattice.swarm.events",
       ssl: true,
-      sasl: { mechanism: "scram-sha-256", username: "murmur", password: "secret" },
+      sasl: { mechanism: "scram-sha-256", username: "swarmattice", password: "secret" },
     });
   });
 
   it("loads an Aiven project CA without weakening certificate verification", () => {
     vi.stubEnv("KAFKA_BROKERS", "kafka.example.com:12345");
-    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "murmur.swarm.events");
+    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "swarmattice.swarm.events");
     vi.stubEnv("KAFKA_SSL", "1");
     vi.stubEnv("KAFKA_CA_CERT", "-----BEGIN CERTIFICATE-----\\ncertificate\\n-----END CERTIFICATE-----");
 
@@ -34,20 +34,20 @@ describe("Kafka infrastructure configuration", () => {
 
   it("rejects missing broker configuration", () => {
     vi.stubEnv("KAFKA_BROKERS", "");
-    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "murmur.swarm.events");
+    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "swarmattice.swarm.events");
     expect(() => getKafkaConfig()).toThrow(InfrastructureConfigError);
   });
 
   it("rejects broker URL schemes KafkaJS cannot consume", () => {
     vi.stubEnv("KAFKA_BROKERS", "SASL_SSL://kafka.example.com:12345");
-    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "murmur.swarm.events");
+    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "swarmattice.swarm.events");
     expect(() => getKafkaConfig()).toThrow("without URL schemes");
   });
 
   it("requires username and password together", () => {
     vi.stubEnv("KAFKA_BROKERS", "kafka.example.com:12345");
-    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "murmur.swarm.events");
-    vi.stubEnv("KAFKA_USERNAME", "murmur");
+    vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "swarmattice.swarm.events");
+    vi.stubEnv("KAFKA_USERNAME", "swarmattice");
     vi.stubEnv("KAFKA_PASSWORD", "");
     expect(() => getKafkaConfig()).toThrow("KAFKA_USERNAME and KAFKA_PASSWORD must be configured together");
   });
@@ -55,18 +55,18 @@ describe("Kafka infrastructure configuration", () => {
   it("targets Azure Event Hubs over the Kafka protocol when a connection string is set", () => {
     vi.stubEnv(
       "AZURE_EVENTHUBS_CONNECTION_STRING",
-      "Endpoint=sb://murmur-ns.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=abc123==;EntityPath=murmur.swarm.events",
+      "Endpoint=sb://swarmattice-ns.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=abc123==;EntityPath=swarmattice.swarm.events",
     );
 
     expect(getKafkaConfig()).toMatchObject({
-      brokers: ["murmur-ns.servicebus.windows.net:9093"],
-      topic: "murmur.swarm.events",
+      brokers: ["swarmattice-ns.servicebus.windows.net:9093"],
+      topic: "swarmattice.swarm.events",
       ssl: true,
       sasl: {
         mechanism: "plain",
         username: "$ConnectionString",
         password:
-          "Endpoint=sb://murmur-ns.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=abc123==;EntityPath=murmur.swarm.events",
+          "Endpoint=sb://swarmattice-ns.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=abc123==;EntityPath=swarmattice.swarm.events",
       },
     });
   });
@@ -74,7 +74,7 @@ describe("Kafka infrastructure configuration", () => {
   it("falls back to the event hub name from KAFKA_SWARM_EVENTS_TOPIC when EntityPath is absent", () => {
     vi.stubEnv(
       "AZURE_EVENTHUBS_CONNECTION_STRING",
-      "Endpoint=sb://murmur-ns.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=key==",
+      "Endpoint=sb://swarmattice-ns.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=key==",
     );
     vi.stubEnv("KAFKA_SWARM_EVENTS_TOPIC", "swarm.events");
     expect(getKafkaConfig().topic).toBe("swarm.events");
@@ -83,7 +83,7 @@ describe("Kafka infrastructure configuration", () => {
   it("rejects an Azure Event Hubs connection string missing its shared access key", () => {
     vi.stubEnv(
       "AZURE_EVENTHUBS_CONNECTION_STRING",
-      "Endpoint=sb://murmur-ns.servicebus.windows.net/;SharedAccessKeyName=send;EntityPath=swarm.events",
+      "Endpoint=sb://swarmattice-ns.servicebus.windows.net/;SharedAccessKeyName=send;EntityPath=swarm.events",
     );
     expect(() => getKafkaConfig()).toThrow("SharedAccessKeyName and SharedAccessKey");
   });

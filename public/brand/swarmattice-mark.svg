@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Murmur mark</title>
+  <title id="title">Swarmattice mark</title>
   <desc id="desc">An M-shaped agent graph made from a connected neon waveform.</desc>
   <rect x="2" y="2" width="60" height="60" rx="16" fill="#12101f"/>
   <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" fill="none" stroke="#a78bfa" stroke-opacity=".34"/>
