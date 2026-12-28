@@ -97,7 +97,6 @@ Constraints worth knowing before wiring this up:
 
 ## Production controls still recommended
 
-- phase-level Temporal Activities and idempotency keys;
 - Redis-to-Kafka transactional outbox;
 - OpenTelemetry traces and structured logs keyed by `runId`;
 - dashboards/alerts for latency, errors, Temporal failures, Kafka lag, Redis pressure, and LLM cost;

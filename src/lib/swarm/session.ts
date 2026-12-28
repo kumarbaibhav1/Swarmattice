@@ -52,6 +52,34 @@ const PERSIST_EVENT = `
   return 1
 `;
 
+// Same projection, but Redis hands out the sequence. Temporal Activities use this
+// because an in-memory counter restarts at zero in every Activity and on every
+// retry, and Redis would then drop the new events as duplicates. ARGV[4] is the
+// envelope's JSON without its opening brace, so Lua never re-encodes the event.
+// A finished run accepts nothing more, which makes the closing event retry-safe.
+const APPEND_EVENT = `
+  local status = redis.call("HGET", KEYS[1], "status")
+  if status == "completed" or status == "failed" then
+    return 0
+  end
+
+  local sequence = tonumber(redis.call("HGET", KEYS[1], "eventCount") or "0") + 1
+  if ARGV[5] ~= "" then
+    redis.call("ZADD", KEYS[3], ARGV[5], ARGV[1])
+    redis.call("EXPIRE", KEYS[3], ARGV[2])
+  end
+
+  for i = 6, #ARGV, 2 do
+    redis.call("HSET", KEYS[1], ARGV[i], ARGV[i + 1])
+  end
+  redis.call("HSET", KEYS[1], "eventCount", sequence)
+  redis.call("EXPIRE", KEYS[1], ARGV[2])
+  local envelope = '{"id":"' .. ARGV[1] .. ':' .. sequence .. '","sequence":' .. sequence .. ',' .. ARGV[4]
+  redis.call("XADD", KEYS[2], "MAXLEN", "~", ARGV[3], sequence .. "-0", "envelope", envelope)
+  redis.call("EXPIRE", KEYS[2], ARGV[2])
+  return sequence
+`;
+
 function intEnv(name: string, fallback: number) {
   const parsed = Number(process.env[name]);
   return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
@@ -69,15 +97,11 @@ function ownerRunsKey(ownerId: string) {
   return `swarmattice:owner:${ownerId}:runs`;
 }
 
-/** Stores an append-only event stream and the current run projection in Redis. */
-export async function persistRunEvent(envelope: SwarmEventEnvelope) {
-  const redis = await getRedis();
+type UnsequencedEnvelope = Omit<SwarmEventEnvelope, "id" | "sequence">;
 
-  const session = sessionKey(envelope.runId);
-  const eventStream = eventStreamKey(envelope.runId);
-  const ownerRuns = ownerRunsKey(envelope.ownerId);
+/** The run projection fields that one event updates, as HSET arguments. */
+function projectionFields(envelope: UnsequencedEnvelope) {
   const now = String(envelope.occurredAt);
-  const ownerIndexScore = envelope.event.kind === "run.start" ? String(envelope.event.at) : "";
   const fields: string[] = [
     "runId",
     envelope.runId,
@@ -85,8 +109,6 @@ export async function persistRunEvent(envelope: SwarmEventEnvelope) {
     envelope.ownerId,
     "status",
     "running",
-    "eventCount",
-    String(envelope.sequence),
     "updatedAt",
     now,
   ];
@@ -100,21 +122,53 @@ export async function persistRunEvent(envelope: SwarmEventEnvelope) {
   if (envelope.event.kind === "error" && !envelope.event.agentId) {
     fields.push("lastError", envelope.event.message);
   }
+  return fields;
+}
 
+function ownerIndexScore({ event }: UnsequencedEnvelope) {
+  return event.kind === "run.start" ? String(event.at) : "";
+}
+
+/** Appends an event under the next free sequence. Null means the run is already finished. */
+export async function appendRunEvent(
+  envelope: UnsequencedEnvelope,
+): Promise<SwarmEventEnvelope | null> {
+  const redis = await getRedis();
+  const sequence = (await redis.eval(
+    APPEND_EVENT,
+    3,
+    sessionKey(envelope.runId),
+    eventStreamKey(envelope.runId),
+    ownerRunsKey(envelope.ownerId),
+    envelope.runId,
+    SESSION_TTL_SECONDS,
+    EVENT_STREAM_MAX_LENGTH,
+    JSON.stringify(envelope).slice(1),
+    ownerIndexScore(envelope),
+    ...projectionFields(envelope),
+  )) as number;
+  return sequence > 0 ? { ...envelope, id: `${envelope.runId}:${sequence}`, sequence } : null;
+}
+
+/** Stores an append-only event stream and the current run projection in Redis. */
+export async function persistRunEvent(envelope: SwarmEventEnvelope) {
+  const redis = await getRedis();
   const persisted = await redis.eval(
     PERSIST_EVENT,
     3,
-    session,
-    eventStream,
-    ownerRuns,
+    sessionKey(envelope.runId),
+    eventStreamKey(envelope.runId),
+    ownerRunsKey(envelope.ownerId),
     envelope.sequence,
     SESSION_TTL_SECONDS,
     EVENT_STREAM_MAX_LENGTH,
     `${envelope.sequence}-0`,
     JSON.stringify(envelope),
-    ownerIndexScore,
+    ownerIndexScore(envelope),
     envelope.runId,
-    ...fields,
+    "eventCount",
+    String(envelope.sequence),
+    ...projectionFields(envelope),
   );
   return persisted === 1;
 }
