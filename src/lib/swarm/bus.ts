@@ -1,6 +1,27 @@
 import type { SwarmEvent } from "./types";
 import { publishSwarmEvent } from "./kafka";
-import { finishRunSession, persistRunEvent, type RunStatus, type SwarmEventEnvelope } from "./session";
+import {
+  appendRunEvent,
+  finishRunSession,
+  persistRunEvent,
+  type RunStatus,
+  type SwarmEventEnvelope,
+} from "./session";
+
+// Parallel Activities of one run share a worker process but not a bus. Sharing
+// one delivery lane per run keeps their Kafka messages in sequence order, so the
+// browser does not see a gap (and replay) every time two agents stream at once.
+const runLanes = new Map<string, Promise<void>>();
+
+function enqueueForRun(runId: string, work: () => Promise<void>) {
+  const tail = (runLanes.get(runId) ?? Promise.resolve()).then(work, work);
+  runLanes.set(runId, tail);
+  const release = () => {
+    if (runLanes.get(runId) === tail) runLanes.delete(runId);
+  };
+  tail.then(release, release);
+  return tail;
+}
 
 /**
  * Async event queue that lets many parallel agents push events while a single
@@ -29,11 +50,21 @@ export class EventBus implements AsyncIterable<SwarmEventEnvelope> {
   constructor(
     private readonly runId: string,
     private readonly ownerId: string,
-    private readonly options: { localDelivery?: boolean } = {},
+    /**
+     * `durableSequence` is for Temporal Activities. Several of them, on any
+     * worker, write to one run, so Redis numbers the events instead of this
+     * object, and nothing is buffered for a local reader.
+     */
+    private readonly options: { durableSequence?: boolean } = {},
   ) {}
 
   emit(event: SwarmEvent) {
     if (this.closing || this.closed) return;
+    if (this.options.durableSequence) {
+      const occurredAt = Date.now();
+      this.delivery = enqueueForRun(this.runId, () => this.append(event, occurredAt));
+      return;
+    }
     const envelope: SwarmEventEnvelope = {
       version: 1,
       id: `${this.runId}:${++this.sequence}`,
@@ -48,11 +79,15 @@ export class EventBus implements AsyncIterable<SwarmEventEnvelope> {
     this.delivery = this.delivery.catch(() => undefined).then(() => this.deliver(envelope));
     // If the HTTP stream is already waiting for the next event, resolve it
     // immediately. Otherwise, buffer the event until a reader asks for it.
-    if (this.options.localDelivery !== false) {
-      const waiter = this.waiters.shift();
-      if (waiter) waiter.resolve({ value: envelope, done: false });
-      else this.queue.push(envelope);
-    }
+    const waiter = this.waiters.shift();
+    if (waiter) waiter.resolve({ value: envelope, done: false });
+    else this.queue.push(envelope);
+  }
+
+  /** Waits for every emitted event to be stored; throws if one could not be. */
+  async flush() {
+    await this.delivery;
+    if (this.deliveryFailure) throw this.deliveryFailure;
   }
 
   close(status: Exclude<RunStatus, "running"> = "completed") {
@@ -99,11 +134,32 @@ export class EventBus implements AsyncIterable<SwarmEventEnvelope> {
       return;
     }
 
-    // A retried Temporal Activity can replay an already-stored sequence.
-    // Skip Kafka too, otherwise Redis would be idempotent while consumers
-    // still received a duplicate event.
+    // Redis already had this sequence. Skip Kafka too, otherwise Redis would be
+    // idempotent while consumers still received a duplicate event.
     if (!persisted) return;
+    await this.mirror(envelope);
+  }
 
+  private async append(event: SwarmEvent, occurredAt: number) {
+    let envelope: SwarmEventEnvelope | null;
+    try {
+      envelope = await appendRunEvent({
+        version: 1,
+        runId: this.runId,
+        ownerId: this.ownerId,
+        occurredAt,
+        event,
+      });
+    } catch (error) {
+      this.deliveryFailure ??= error;
+      console.error("Failed to persist swarm event", error);
+      return;
+    }
+    // null: the run is already finished, so this is a late or repeated event.
+    if (envelope) await this.mirror(envelope);
+  }
+
+  private async mirror(envelope: SwarmEventEnvelope) {
     try {
       await publishSwarmEvent(envelope);
     } catch (error) {

@@ -2,10 +2,23 @@
 // running: `pnpm infra:up` (or any REDIS_URL pointed at a real Redis).
 process.env.REDIS_URL ??= "redis://localhost:6379";
 
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Only Redis is under test here; the Kafka mirror is best-effort.
+vi.mock("./kafka", () => ({ publishSwarmEvent: vi.fn().mockResolvedValue(undefined) }));
+
 import { getRedis, disconnectRedis } from "./redis";
 import { enforceRateLimit, enforceRunRateLimit, rateLimitKey, RateLimitError } from "./rateLimit";
-import { persistRunEvent, getRunSession, getRunEvents, listRunSessions } from "./session";
+import {
+  appendRunEvent,
+  createRunSession,
+  finishRunSession,
+  persistRunEvent,
+  getRunSession,
+  getRunEvents,
+  listRunSessions,
+} from "./session";
+import { EventBus } from "./bus";
 import type { SwarmEventEnvelope } from "./session";
 
 // Unique-ish prefix per test run so parallel/rerun test runs never collide keys.
@@ -139,5 +152,62 @@ describe("persistRunEvent against real Redis", () => {
     await persistRunEvent(envelope(runId, 1)); // then a stale/late sequence 1
     const session = await getRunSession(runId);
     expect(session?.eventCount).toBe(2); // stale write did not move eventCount backward
+  });
+});
+
+describe("appendRunEvent against real Redis", () => {
+  const status = (runId: string, id: string) => ({
+    version: 1 as const,
+    runId,
+    ownerId: "test-user",
+    occurredAt: Date.now(),
+    event: { kind: "agent.status" as const, id, status: "thinking" as const },
+  });
+
+  it("numbers events from separate buses without gaps, duplicates, or losses", async () => {
+    const runId = testId();
+    await createRunSession(runId, "test-user", "goal");
+    // One bus per Temporal Activity attempt. Two run in parallel, then a retry
+    // starts with a brand-new bus.
+    const bus = () => new EventBus(runId, "test-user", { durableSequence: true });
+    const [a, b] = [bus(), bus()];
+    for (let i = 0; i < 20; i++) {
+      a.emit({ kind: "agent.token", id: "agent-t1", delta: `a${i}` });
+      b.emit({ kind: "agent.token", id: "agent-t2", delta: `b${i}` });
+    }
+    await Promise.all([a.flush(), b.flush()]);
+    const retry = bus();
+    retry.emit({ kind: "agent.status", id: "agent-t2", status: "done" });
+    await retry.flush();
+
+    const events = await getRunEvents(runId);
+    expect(events.map((e) => e.sequence)).toEqual(Array.from({ length: 41 }, (_, i) => i + 1));
+    expect(events.at(-1)?.event).toEqual({ kind: "agent.status", id: "agent-t2", status: "done" });
+    expect(events.at(-1)?.id).toBe(`${runId}:41`);
+  });
+
+  it("keeps empty arrays and special characters in the event intact", async () => {
+    const runId = testId();
+    await createRunSession(runId, "test-user", "goal");
+    const event = {
+      kind: "agent.spawn" as const,
+      id: "agent-t1",
+      agentType: "analyst" as const,
+      taskId: "t1",
+      title: 'Quote " slash \\ newline \n ₹',
+      dependsOn: [],
+    };
+    await appendRunEvent({ ...status(runId, "x"), event });
+    expect((await getRunEvents(runId))[0].event).toEqual(event);
+  });
+
+  it("accepts nothing after the run has finished", async () => {
+    const runId = testId();
+    await createRunSession(runId, "test-user", "goal");
+    await appendRunEvent(status(runId, "a"));
+    await finishRunSession(runId, "completed");
+    await expect(appendRunEvent(status(runId, "late"))).resolves.toBeNull();
+    expect(await getRunEvents(runId)).toHaveLength(1);
+    expect((await getRunSession(runId))?.status).toBe("completed");
   });
 });

@@ -59,6 +59,7 @@ that never reached Kafka, and therefore never reached the socket.
 - Kafka/Redis unavailable: HTTP 503 before model spend.
 - Quota exceeded: HTTP 429 with `Retry-After`.
 - Temporal start failure: HTTP 503; run is marked failed.
+- Worker crash (Temporal mode): the heartbeat times out after 10 seconds and the interrupted Activity is retried on a live worker, up to 3 attempts. Finished Activities return their recorded results. In direct mode the run is lost.
 - Browser disconnect: Temporal mode continues independently; reconnect can read persisted events.
 - Telemetry socket unreachable or dropped: the UI falls back to SSE and replays the durable stream; no run is affected.
 - Kafka mirror drops an event: the socket has a sequence gap, which triggers the same durable replay.
@@ -67,4 +68,4 @@ that never reached Kafka, and therefore never reached the socket.
 
 ## Scaling notes
 
-Run IDs key Kafka records, preserving per-run partition order. Redis writes are idempotent by run sequence. Redis and Kafka still do not share one transaction; a production-hardening step is a transactional outbox relay. The current Temporal boundary is coarse-grained and should become phase-level Activities before claiming exact mid-run recovery.
+Run IDs key Kafka records, preserving per-run partition order. Redis writes are idempotent by run sequence. Redis and Kafka still do not share one transaction; a production-hardening step is a transactional outbox relay. Temporal recovery is per phase, not per token: a model call that was in flight when a worker died is made again, so it can be paid for twice. Workflow changes must keep replay compatible, so drain running workflows before deploying a new version of `src/temporal/workflows.ts`.

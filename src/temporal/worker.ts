@@ -1,6 +1,6 @@
 import { loadEnvConfig } from "@next/env";
 import { temporalConnectionOptions } from "./connectionOptions";
-import { DEFAULT_TEMPORAL_TASK_QUEUE } from "./constants";
+import { DEFAULT_TEMPORAL_TASK_QUEUE, HEARTBEAT_INTERVAL_MS } from "./constants";
 
 async function main() {
   loadEnvConfig(process.cwd());
@@ -17,6 +17,8 @@ async function main() {
     taskQueue: process.env.TEMPORAL_TASK_QUEUE ?? DEFAULT_TEMPORAL_TASK_QUEUE,
     workflowsPath: require.resolve("./workflows"),
     activities,
+    // The SDK batches heartbeats by default; send them at the rate we emit them.
+    maxHeartbeatThrottleInterval: HEARTBEAT_INTERVAL_MS,
   });
 
   console.log(`Swarmattice Temporal worker polling ${address}`);
