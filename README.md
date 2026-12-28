@@ -35,7 +35,7 @@ It's not just a demo. Swarmattice pairs a focused product experience with **prod
 | 🔬 **Live Research** | Researcher agents use bounded Firecrawl web search, preserve source links, and state clearly when live search is unavailable. |
 | 📊 **Real-Time Visualization** | React Flow renders the live execution graph. Zustand drives the state. WebSocket-first with SSE fallback. |
 | 🔐 **Production Auth & Billing** | Better Auth email/password sessions backed by PostgreSQL. Stripe Checkout, signed webhooks, Customer Portal, and entitlement projection. |
-| 🏗️ **Durable Workflows** | Temporal moves long-running orchestration out of the HTTP process. Heartbeats, cancellation, and crash recovery. |
+| 🏗️ **Durable Workflows** | Temporal runs each plan, task, validation, and synthesis step as its own retryable Activity. If a worker dies mid-run, another resumes from the last finished step and repeats only the steps that were in flight. |
 | 📡 **Polyglot Telemetry** | A standalone Go service consumes Kafka events and fans them out via gRPC, WebSocket, and Prometheus metrics. |
 | 🖼️ **Image Understanding** | Cloudinary stores attached images as authenticated assets. A vision model derives instruction-resistant text context. |
 | 🤖 **MCP Server** | A read-only, account-scoped Streamable HTTP MCP server lets Codex or Claude Code discover runs and retrieve final Markdown deliverables. |
@@ -57,7 +57,7 @@ Next.js Route Adapter
   └─ starts Temporal workflow
           │
           ▼
-Temporal Worker → swarm Activity → planner → DAG workers → validators → synthesizer
+Temporal Workflow (DAG loop) → one Activity per step: plan → tasks → validate → synthesize
           │                         │
           │                         ├─ OpenRouter through Vercel AI SDK
           │                         └─ Zod structured-output validation
@@ -199,6 +199,12 @@ pnpm temporal:worker
 # Start the dev server
 pnpm dev
 # → http://localhost:3000
+```
+
+Check crash recovery (needs only Redis and Temporal, no API key):
+
+```bash
+pnpm test:crash   # SIGKILLs a worker mid-task and checks that the run resumes
 ```
 
 Generate an auth secret: `openssl rand -base64 32`

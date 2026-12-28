@@ -17,6 +17,7 @@
     "mcp:migrate": "tsx scripts/migrate-mcp.ts",
     "db:migrate": "pnpm auth:migrate && pnpm billing:migrate && pnpm mcp:migrate",
     "temporal:worker": "tsx src/temporal/worker.ts",
+    "test:crash": "tsx scripts/crash-test.ts",
     "infra:up": "docker-compose up -d --wait",
     "infra:down": "docker-compose down",
     "infra:reset": "docker-compose down -v",
